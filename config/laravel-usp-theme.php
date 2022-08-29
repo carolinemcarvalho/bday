@@ -23,31 +23,25 @@ $admin = [
     ],
 ];
 
-$submenu2 = [
-    [
-        'text' => 'SubItem 1',
-        'url' => 'subitem1',
+$aniversariantes = [
+    [    
+        'text' => 'Do dia',
+        'url' => '/dia'
     ],
     [
-        'text' => 'SubItem 2',
-        'url' => 'subitem2',
-        'can' => 'admin',
-    ],
+        'text' => 'Do mês',
+        'url' => '/mes'
+    ]
 ];
 
 $menu = [
     [
         'text' => '<i class="fas fa-home"></i> Home',
-        'url' => 'home',
+        'url' => '/',
     ],
     [
         # este item de menu será substituido no momento da renderização
         'key' => 'menu_dinamico',
-    ],
-    [
-        'text' => 'Drop Down',
-        'submenu' => $submenu2,
-        'can' => '',
     ],
     [
         'text' => 'Está logado',
@@ -64,6 +58,18 @@ $menu = [
         'submenu' => $admin,
         'can' => 'admin',
     ],
+    [
+        'text' => 'Buscar',
+        'url' => '/buscar'
+    ],
+    [
+        'text' => 'Cancelados',
+        'url' => '/cancelados'
+    ],
+    [
+        'text' => 'Aniversariantes',
+        'submenu'=> $aniversariantes
+    ]
 ];
 
 $right_menu = [

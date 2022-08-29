@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AniversariantesController;
 
 /*
 |--------------------------------------------------------------------------
@@ -14,5 +15,13 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', function () {
-    return view('welcome');
+    return view('index');
 });
+
+Route::get('/mes', [AniversariantesController::class, 'listarMesCorrente']);
+
+Route::get('/mes/{mes}', [AniversariantesController::class, 'listarMesEspecifico'])->name('mes.especifico');
+
+Route::get('/dia', [AniversariantesController::class, 'listarDiaCorrente']);
+
+Route::get('/dia/{dia}', [AniversariantesController::class, 'listarDiaEspecifico'])->name('dia.especifico');
