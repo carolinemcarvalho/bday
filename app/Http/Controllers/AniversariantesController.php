@@ -21,10 +21,7 @@ class AniversariantesController extends Controller
 
         $aniversariantes = ReplicadoTemp::listarAniversariantes($vinculo, date('m'));
 
-
-        $vinculos = Pessoa::todosVinculosExtenso();
-
-        sort($vinculos);
+        $vinculos = Pessoa::tiposVinculos(getenv('REPLICADO_CODUNDCLG'));
 
         $request->flash();
 
@@ -35,9 +32,7 @@ class AniversariantesController extends Controller
         
         $aniversariantes = ReplicadoTemp::listarAniversariantes($request->input('vinculo'), $mes);
 
-        $vinculos = Pessoa::todosVinculosExtenso();
-
-        sort($vinculos);
+        $vinculos = Pessoa::tiposVinculos(getenv('REPLICADO_CODUNDCLG'));
 
         $request->flash();
 
@@ -56,9 +51,7 @@ class AniversariantesController extends Controller
 
         $aniversariantes = ReplicadoTemp::listarAniversariantes($vinculo, date('m'), date('d'));
 
-        $vinculos = Pessoa::todosVinculosExtenso();
-
-        sort($vinculos);
+        $vinculos = Pessoa::tiposVinculos(getenv('REPLICADO_CODUNDCLG'));
 
         $request->flash();
 
@@ -68,9 +61,7 @@ class AniversariantesController extends Controller
     public function listarDiaEspecifico(Request $request, $dia){
         $aniversariantes = ReplicadoTemp::listarAniversariantes($request->input('vinculo'), date('m'), $dia);
 
-        $vinculos = Pessoa::todosVinculosExtenso();
-
-        sort($vinculos);
+        $vinculos = Pessoa::tiposVinculos(getenv('REPLICADO_CODUNDCLG'));
 
         $request->flash();
 
