@@ -5,11 +5,12 @@ use Uspdev\Replicado\DB;
 
 class ReplicadoTemp
 {
-    public static function listarAniversariantes(int $codundclgi, string $tipvinext, int $mes, int $dia = null){
-        
+    public static function listarAniversariantes(string $tipvinext, int $mes, int $dia = null){
+        $codundclgi = getenv('REPLICADO_CODUNDCLG');
+
         $query = "SELECT LOCALIZAPESSOA.*, PESSOA.* FROM LOCALIZAPESSOA
                         INNER JOIN PESSOA ON (LOCALIZAPESSOA.codpes = PESSOA.codpes)
-                        WHERE  LOCALIZAPESSOA.tipvin LIKE :tipvinext
+                        WHERE  LOCALIZAPESSOA.tipvinext LIKE :tipvinext
                             AND LOCALIZAPESSOA.codundclg = :codundclgi
                             AND LOCALIZAPESSOA.sitatl = 'A'
                             AND MONTH(dtanas) = :mes";
@@ -33,11 +34,13 @@ class ReplicadoTemp
         return DB::fetchAll($query, $param);
     }
 
-    public static function contarAniversariantes(int $codundclgi, string $tipvinext, int $mes, int $dia){
+    public static function contarAniversariantes(string $tipvinext, int $mes, int $dia){
+        $codundclgi = getenv('REPLICADO_CODUNDCLG');
+
         $query = "SELECT LOCALIZAPESSOA.*, PESSOA.* FROM LOCALIZAPESSOA
                     INNER JOIN PESSOA ON (LOCALIZAPESSOA.codpes = PESSOA.codpes)
-                    WHERE ( LOCALIZAPESSOA.tipvin LIKE :tipvinext
-                        AND LOCALIZAPESSOA.codundclg = 27
+                    WHERE ( LOCALIZAPESSOA.tipvinext LIKE :tipvinext
+                        AND LOCALIZAPESSOA.codundclg = :codundclg
                         AND LOCALIZAPESSOA.sitatl = 'A'
                         AND MONTH(dtanas) = :mes
                         AND DAY(dtanas) = :dia)
