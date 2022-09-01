@@ -9,34 +9,24 @@ use Uspdev\Replicado\Pessoa;
 
 class AniversariantesController extends Controller
 {
-    public function listarMesCorrente(Request $request){
-
-        if($request->has('mes') && $request->has('vinculo'))
-            return redirect()->route('mes.especifico', ['mes' => $request->input('mes'), 'vinculo' => $request->input('vinculo')]);
-
-        if($request->has('vinculo'))
-            $vinculo = $request->input('vinculo');
-        else        
-            $vinculo = "";
-
-        $aniversariantes = ReplicadoTemp::listarAniversariantes($vinculo, date('m'));
+    public function index(Request $request){
 
         $vinculos = Pessoa::tiposVinculos(getenv('REPLICADO_CODUNDCLG'));
 
         $request->flash();
 
-        return view('mes.index', compact('aniversariantes'), compact('vinculos'));
+        return view('index', compact('vinculos',));        
     }
 
-    public function listarMesEspecifico(Request $request, $mes){
+    public function listarMes(Request $request, string $mes){
         
         $aniversariantes = ReplicadoTemp::listarAniversariantes($request->input('vinculo'), $mes);
-
+        
         $vinculos = Pessoa::tiposVinculos(getenv('REPLICADO_CODUNDCLG'));
 
         $request->flash();
 
-        return view('mes.mes', compact('aniversariantes', 'vinculos', 'mes'));
+        return view('aniversariantes.mes', compact('aniversariantes', 'vinculos', 'mes'));
     }
 
     public function listarDiaCorrente(Request $request){
@@ -55,16 +45,16 @@ class AniversariantesController extends Controller
 
         $request->flash();
 
-        return view('dia.index', compact('aniversariantes'), compact('vinculos'));
+        return view('dia.index', compact('aniversariantes', 'vinculos'));
     }
 
-    public function listarDiaEspecifico(Request $request, $dia){
-        $aniversariantes = ReplicadoTemp::listarAniversariantes($request->input('vinculo'), date('m'), $dia);
+    public function listarDiaEspecifico(Request $request, $mes, $dia){
+        $aniversariantes = ReplicadoTemp::listarAniversariantes($request->input('vinculo'), $mes, $dia);
 
         $vinculos = Pessoa::tiposVinculos(getenv('REPLICADO_CODUNDCLG'));
 
         $request->flash();
 
-        return view('dia.dia', compact('aniversariantes', 'vinculos', 'dia'));
+        return view('aniversariantes.dia', compact('aniversariantes', 'vinculos', 'mes', 'dia'));
     }
 }

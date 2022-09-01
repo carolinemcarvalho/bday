@@ -10,14 +10,12 @@ class ReplicadoTemp
 
         $query = "SELECT LOCALIZAPESSOA.*, PESSOA.* FROM LOCALIZAPESSOA
                         INNER JOIN PESSOA ON (LOCALIZAPESSOA.codpes = PESSOA.codpes)
-                        WHERE  LOCALIZAPESSOA.tipvinext LIKE :tipvinext
-                            AND LOCALIZAPESSOA.codundclg = :codundclgi
+                        WHERE LOCALIZAPESSOA.codundclg = :codundclgi
                             AND LOCALIZAPESSOA.sitatl = 'A'
                             AND MONTH(dtanas) = :mes";
-
+       
         $param = [
             'codundclgi' => $codundclgi,
-            'tipvinext' => $tipvinext,
             'mes' => $mes,
         ];
 
@@ -28,31 +26,46 @@ class ReplicadoTemp
             $param['dia'] = $dia;
         }
         
-        
+        if($tipvinext != 'todos'){
+            $query .= " AND LOCALIZAPESSOA.tipvinext LIKE :tipvinext";
+            
+            $param['tipvinext'] = $tipvinext;
+        }
+
         $query .= " ORDER BY LOCALIZAPESSOA.nompes";
         
         return DB::fetchAll($query, $param);
     }
 
-    public static function contarAniversariantes(string $tipvinext, int $mes, int $dia){
+    public static function contarAniversariantes(string $tipvinext, int $mes, int $dia = null){
         $codundclgi = getenv('REPLICADO_CODUNDCLG');
 
         $query = "SELECT LOCALIZAPESSOA.*, PESSOA.* FROM LOCALIZAPESSOA
-                    INNER JOIN PESSOA ON (LOCALIZAPESSOA.codpes = PESSOA.codpes)
-                    WHERE ( LOCALIZAPESSOA.tipvinext LIKE :tipvinext
-                        AND LOCALIZAPESSOA.codundclg = :codundclg
-                        AND LOCALIZAPESSOA.sitatl = 'A'
-                        AND MONTH(dtanas) = :mes
-                        AND DAY(dtanas) = :dia)
-                    ORDER BY LOCALIZAPESSOA.nompes";
-
+                        INNER JOIN PESSOA ON (LOCALIZAPESSOA.codpes = PESSOA.codpes)
+                        WHERE LOCALIZAPESSOA.codundclg = :codundclgi
+                            AND LOCALIZAPESSOA.sitatl = 'A'
+                            AND MONTH(dtanas) = :mes";
+       
         $param = [
             'codundclgi' => $codundclgi,
-            'tipvinext' => $tipvinext,
             'mes' => $mes,
-            'dia' => $dia
         ];
 
+        // Se o dia for passado irá buscar pelos aniversariantes desse dia 
+        if($dia != null){
+            $query .= " AND DAY(dtanas) = :dia";
+
+            $param['dia'] = $dia;
+        }
+        
+        if($tipvinext != 'todos'){
+            $query .= " AND LOCALIZAPESSOA.tipvinext LIKE :tipvinext";
+            
+            $param['tipvinext'] = $tipvinext;
+        }
+        
+        $query .= " ORDER BY LOCALIZAPESSOA.nompes";
+        
         return count(DB::fetchAll($query, $param));
     }
 }

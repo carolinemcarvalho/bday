@@ -1,4 +1,5 @@
-<table class="table table-stripped table-hover table-bordered datatable responsive">
+<h3>Aniversariantes do Mês</h3>
+<table class="table table-striped table-hover table-bordered datatable responsive">
     <thead>
         <tr>
             <th>Nome</th>
@@ -15,7 +16,7 @@
             <td>{{$aniversariante['codpes']}}</td>
             <td>{{$aniversariante['tipvinext']}}</td>
             <td>{{$aniversariante['codema']}}</td>
-            <td>{{date_create_from_format("Y-m-d h:i:s", $aniversariante['dtanas'])->format("d/m/Y")}}</td>
+            <td>{{date_create_from_format("Y-m-d h:i:s", $aniversariante['dtanas'])->format("d/m")}}</td>
         </tr>
         @endforeach
     </tbody>

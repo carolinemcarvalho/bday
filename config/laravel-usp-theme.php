@@ -23,17 +23,6 @@ $admin = [
     ],
 ];
 
-$aniversariantes = [
-    [    
-        'text' => 'Do dia',
-        'url' => '/dia'
-    ],
-    [
-        'text' => 'Do mês',
-        'url' => '/mes'
-    ]
-];
-
 $menu = [
     [
         'text' => '<i class="fas fa-home"></i> Home',
@@ -65,10 +54,6 @@ $menu = [
     [
         'text' => 'Cancelados',
         'url' => '/cancelados'
-    ],
-    [
-        'text' => 'Aniversariantes',
-        'submenu'=> $aniversariantes
     ]
 ];
 
