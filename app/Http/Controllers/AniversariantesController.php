@@ -11,18 +11,19 @@ class AniversariantesController extends Controller
 {
     public function index(Request $request){
 
-        $vinculos = Pessoa::tiposVinculos(getenv('REPLICADO_CODUNDCLG'));
+        // TODO 02/09/2022 - ECAdev @alecosta: Veriificar a possibilidade de corrigir o método (uspdev/replicado Pessoa::tiposVinculos) para tratar mais de um código de unidade
+        $vinculos = Pessoa::tiposVinculos(config('bday.codigoUnidade'));
 
         $request->flash();
 
-        return view('index', compact('vinculos',));        
+        return view('index', compact('vinculos',));
     }
 
     public function listarMes(Request $request, string $mes){
-        
+
         $aniversariantes = ReplicadoTemp::listarAniversariantes($request->input('vinculo'), $mes);
-        
-        $vinculos = Pessoa::tiposVinculos(getenv('REPLICADO_CODUNDCLG'));
+
+        $vinculos = Pessoa::tiposVinculos(config('bday.codigoUnidade'));
 
         $request->flash();
 
@@ -33,15 +34,15 @@ class AniversariantesController extends Controller
 
         if($request->has('dia') && $request->has('vinculo'))
             return redirect()->route('dia.especifico', ['dia' => $request->input('dia'), 'vinculo' => $request->input('vinculo')]);
-       
+
         if($request->has('vinculo'))
             $vinculo = $request->input('vinculo');
-        else        
+        else
             $vinculo = "";
 
         $aniversariantes = ReplicadoTemp::listarAniversariantes($vinculo, date('m'), date('d'));
 
-        $vinculos = Pessoa::tiposVinculos(getenv('REPLICADO_CODUNDCLG'));
+        $vinculos = Pessoa::tiposVinculos(config('bday.codigoUnidade'));
 
         $request->flash();
 
@@ -51,7 +52,7 @@ class AniversariantesController extends Controller
     public function listarDiaEspecifico(Request $request, $mes, $dia){
         $aniversariantes = ReplicadoTemp::listarAniversariantes($request->input('vinculo'), $mes, $dia);
 
-        $vinculos = Pessoa::tiposVinculos(getenv('REPLICADO_CODUNDCLG'));
+        $vinculos = Pessoa::tiposVinculos(config('bday.codigoUnidade'));
 
         $request->flash();
 
