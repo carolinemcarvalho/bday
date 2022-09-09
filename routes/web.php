@@ -18,8 +18,11 @@ use Illuminate\Http\Request;
 Route::get('/', [AniversariantesController::class, 'index'])->name('index');
 
 Route::get('/mes', function(Request $request){
-    
-    if($request->has('dia') != null)
+    $request->validate([
+        'vinculo' => 'required'
+    ]);
+
+    if($request->input('dia') != 'todos')
         return redirect()->route('mes.dia_especifico', ['mes' => $request->input('mes'), 'dia' => $request->input('dia'), 'vinculo' => $request->input('vinculo')]);
     
     return redirect()->route('mes', ['mes' => $request->input('mes'), 'vinculo' => $request->input('vinculo')]);

@@ -25,7 +25,7 @@
     </select>
 
     <select class="form-control ml-2" name="dia">
-        <option value="" selected disabled hidden>Todos os dias</option>
+        <option value="todos" selected>Todos os dias</option>
         @for ($i = 1; $i <= 31; $i++)
         <option value="{{$i}}">Dia {{$i}}</option>
         @endfor
