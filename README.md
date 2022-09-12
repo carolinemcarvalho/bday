@@ -87,11 +87,15 @@ Cadastre uma nova URL no configurador de senha única utilizando o caminho https
 
 * DEV
 
+    
     php artisan migrate:fresh --seed
+    
 
 * Produção
 
+    
     php artisan migrate
+    
 
 ### Supervisor (opcional)
 
