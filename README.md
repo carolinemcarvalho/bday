@@ -1,42 +1,35 @@
-# Starter
+# Bday
 
-* Esta aplicação já tem as bibliotecas USPDev pré configuradas
-* Inicio
-```
-    git clone git@github.com:uspdev/starter sua-aplicacao
-    cd sua-aplicacao
-    composer install
-    cp .env.example .env
-    php artisan key:generate
-    php artisan migrate
-```
-* Crie seu repositório remoto e faça as seguintes configurações
-```
-    git remote remove origin
-    git remote add origin git@github.com:uspdev/sua-aplicacao
-    git push -u origin main
-```
-* Utilize o readme.md como exemplo
-* Remova o que for desnecessário
-* Verifique o .env.example
+Esta aplicação "Birthday" se destina a disparar mensagem de aniversário.
 
----
+Criada a partir do uspdev/starter.
 
-# Minha Aplicação
-
-Diga o que é sua aplicação.
 ## Funcionalidades
 
-* Descreva suas funcionalidades aqui
-* Pode colocar prints de tela
+* Dipara e-mail
+* Personaliza e-mail por vínculo
+* Permite não receber mais e-mail
+* Lista aniversariantes
+* Exibe foto do aniversariante
 
 ## Requisitos
 
-O que é necessário para rodar esta aplicação
+* PHP 7.3
+* Apache ou Nginx
+* Banco de dados (qualquer um suportado pelo Laravel)
+* Git
+* Composer
+* Credenciais para senha única, replicado, wsfoto
 
 ## Atualização
 
-[Se houver instruções específicas sobre atualizações, descreva aqui.]
+Caso você já tenha instalado o sistema e aplique uma nova atualização, sempre deve executar:
+
+    composer install --no-dev
+    php artisan migrate
+
+
+Também deve observar no release se tem alguma outra coisa a ser ajustada, por exemplo o arquivo .env
 
 ### Em produção
 
@@ -46,18 +39,13 @@ Para receber as últimas atualizações do sistema rode:
     composer install --no-dev
     php artisan migrate
 
-
-
 ## Instalação
 
-[Descreva como instalar a aplicação]
-
-### Básico
-
-    git clone git@github.com:uspdev/chamados
+    git clone git@github.com:ecausp/bday.git
     composer install
     cp .env.example .env
     php artisan key:generate
+    php artisan migrate
 
 Configure o .env conforme a necessidade
 
@@ -140,9 +128,26 @@ Reinicie o **Supervisor**
 
 ## Problemas e soluções
 
-Alguma dica de como resolver problemas comuns?
+* Nada até o momento
 
 ## Histórico
 
-Registre o log das principais alterações
+* 02/09/2022 - Listando aniversariantes
+
+## Todo
+
+* uspdev/replicado - Passar os métodos da classe app/Util/ReplicadoTemp
+* uspdev/starter - Variável REPLICADO_USAR_CACHE=0
+* uspdev/starter - Require uspdev/wsfoto
+* uspdev/starter - Adicionar no readme Contribuindo com o projeto
+
+## Contribuindo com o projeto
+
+### Passos iniciais
+
+Siga o guia no site do [uspdev](https://uspdev.github.io/contribua)
+
+### Padrões de Projeto
+
+Utilizamos a [PSR-2](https://www.php-fig.org/psr/psr-2/) para padrões de projeto. Ajuste seu editor favorito para a especificação.
 
