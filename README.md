@@ -93,7 +93,7 @@ Cadastre uma nova URL no configurador de senha única utilizando o caminho https
 * Produção
     ```    
     php artisan migrate
-    
+    ```   
 
 ### Supervisor (opcional)
 
