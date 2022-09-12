@@ -86,14 +86,12 @@ Cadastre uma nova URL no configurador de senha única utilizando o caminho https
 ### Banco de dados
 
 * DEV
-
-    
+    ```    
     php artisan migrate:fresh --seed
-    
+    ```
 
 * Produção
-
-    
+    ```    
     php artisan migrate
     
 
