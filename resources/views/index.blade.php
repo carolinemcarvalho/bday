@@ -5,9 +5,20 @@
 @endsection
 
 @section('content')
+
+<div class="alert-message alert alert-danger" style="display: none">
+    Por favor, selecione um vínculo.
+</div>
+
+@if ($errors->has('vinculo'))
+    <div class="alert alert-danger">
+        {{$errors->first('vinculo')}}
+    </div>
+@endif
+
 <div class="formulario">
     <form action="/mes" method="get" class="form-inline" submit="hl" novalidate>
-            
+
             @include('partials.select-vinculo', ['mes' => date('m'), 'dia' => null])
 
             <select class="form-control ml-2" name="mes">
@@ -33,18 +44,8 @@
             </select>
 
             <button  type="submit" class="btn btn-primary ml-2"> Fazer Consulta</button>
-            
+
     </form>
-    <div class="alert-message alert alert-danger" style="display: none">
-        Por favor, selecione um vínculo.
-    </div>
-
-
-    @if ($errors->has('vinculo'))
-        <div class="alert alert-danger">
-            {{$errors->first('vinculo')}}
-        </div>
-    @endif
 </div>
 <br>
 @include('partials.aniversariantes-list', ['aniversariantes' => []])
