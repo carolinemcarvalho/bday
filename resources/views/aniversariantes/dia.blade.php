@@ -25,13 +25,13 @@
     </select>
 
     <select class="form-control ml-2" name="dia">
-        <option value="" selected disabled hidden>Todos os dias</option>
+        <option value="todos">Todos os dias</option>
         @for ($i = 1; $i <= 31; $i++)
         <option value="{{$i}}" {{$dia == $i ? 'selected' : ''}}>Dia {{$i}}</option>
         @endfor
     </select>
 
-    <button  type="submit" class="btn btn-primary ml-2"> Fazer Consulta</button>
+    <button  type="submit" class="btn btn-primary ml-2">Fazer Consulta</button>
     
 </form>
 <br>
