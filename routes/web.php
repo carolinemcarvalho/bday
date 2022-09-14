@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AniversariantesController;
+use App\Http\Controllers\IndexController;
 use Illuminate\Http\Request;
 
 /*
@@ -15,19 +16,17 @@ use Illuminate\Http\Request;
 |
 */
 
-Route::get('/', [AniversariantesController::class, 'index'])->name('index');
+Route::get('/', [IndexController::class, 'index']);
 
-Route::get('/mes', function(Request $request){
-    $request->validate([
-        'vinculo' => 'required'
-    ]);
-
-    if($request->input('dia') != 'todos')
-        return redirect()->route('mes.dia_especifico', ['mes' => $request->input('mes'), 'dia' => $request->input('dia'), 'vinculo' => $request->input('vinculo')]);
+Route::controller(AniversariantesController::class)->group(function () {
+   
+    Route::prefix('bday')->group(function(){
+        Route::get('/', 'index')->name('index'); 
     
-    return redirect()->route('mes', ['mes' => $request->input('mes'), 'vinculo' => $request->input('vinculo')]);
+        Route::get('/mes/{mes}', 'listarMes')->name('mes');
+        
+        Route::get('/mes/{mes}/dia/{dia}', 'listarDiaEspecifico')->name('mes.dia_especifico');
+
+        Route::get('/search', 'search')->name('search');
+    });
 });
-
-Route::get('/mes/{mes}', [AniversariantesController::class, 'listarMes'])->name('mes');
-
-Route::get('/mes/{mes}/dia/{dia}', [AniversariantesController::class, 'listarDiaEspecifico'])->name('mes.dia_especifico');

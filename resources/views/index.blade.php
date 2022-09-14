@@ -5,77 +5,17 @@
 @endsection
 
 @section('content')
-
-<div class="alert-message alert alert-danger" style="display: none">
-    Por favor, selecione um vínculo.
-</div>
-
-@if ($errors->has('vinculo'))
-    <div class="alert alert-danger">
-        {{$errors->first('vinculo')}}
-    </div>
-@endif
-
-<div class="formulario">
-    <form action="/mes" method="get" class="form-inline" submit="hl" novalidate>
-
-            @include('partials.select-vinculo', ['mes' => date('m'), 'dia' => null])
-
-            <select class="form-control ml-2" name="mes">
-                <option value="01" {{date('m') == 1 ? 'selected' : ''}}>Janeiro</option>
-                <option value="02" {{date('m') == 2 ? 'selected' : ''}}>Fevereiro</option>
-                <option value="03" {{date('m') == 3 ? 'selected' : ''}}>Março</option>
-                <option value="04" {{date('m') == 4 ? 'selected' : ''}}>Abril</option>
-                <option value="05" {{date('m') == 5 ? 'selected' : ''}}>Maio</option>
-                <option value="06" {{date('m') == 6 ? 'selected' : ''}}>Junho</option>
-                <option value="07" {{date('m') == 7 ? 'selected' : ''}}>Julho</option>
-                <option value="08" {{date('m') == 8 ? 'selected' : ''}}>Agosto</option>
-                <option value="09" {{date('m') == 9 ? 'selected' : ''}}>Setembro</option>
-                <option value="10" {{date('m') == 10 ? 'selected' : ''}}>Outubro</option>
-                <option value="11" {{date('m') == 11 ? 'selected' : ''}}>Novembro</option>
-                <option value="12" {{date('m') == 12 ? 'selected' : ''}}>Dezembro</option>
-            </select>
-
-            <select class="form-control ml-2" name="dia">
-                <option value="todos" selected>Todos os dias</option>
-                @for ($i = 1; $i <= 31; $i++)
-                <option value="{{$i}}">Dia {{$i}}</option>
-                @endfor
-            </select>
-
-            <button  type="submit" class="btn btn-primary ml-2"> Fazer Consulta</button>
-
-    </form>
-</div>
-<br>
-@include('partials.aniversariantes-list', ['aniversariantes' => []])
-
-@endsection
-
-@section('styles')
-  @parent
-  <style>
-    .formulario{
-      width: fit-content;
-    }
-
-    .formulario .alert-danger{
-      margin: 10px 0 0 0;
-    }
-  </style>
-@endsection
-
-@section('javascripts_bottom')
-  @parent
-  <script>
-    let alert = document.querySelector('.alert-message');
-    let form = document.querySelector('.form-inline');
-
-    form.addEventListener('submit', (event) => {
-      if(!form.checkValidity()){
-        event.preventDefault();
-        alert.style.display = 'block';
-      }
-    });
-  </script>
+  @auth
+    <script>location = "{{route('index')}}";</script>
+  @else 
+    <h2>BDay</h2>
+    <p>Esta aplicação, intitulada <i>Birthday</i>, é destinada ao envio de felitações de aniversário por meio de e-mails.</p>  
+    <h4>Funcionalidades</h4>
+    <ul>
+      <li>Disparar email paras os aniversariantes do dia.</li>
+      <li>Permitir personalizar e-mail por vínculo.</li>
+      <li>Listar informações dos aniversariantes com foto.</li>
+    </ul>
+    Para acessá-la: <a href="/login">realize seu login!</a>
+  @endauth
 @endsection
