@@ -31,3 +31,5 @@ Route::get('/mes', function(Request $request){
 Route::get('/mes/{mes}', [AniversariantesController::class, 'listarMes'])->name('mes');
 
 Route::get('/mes/{mes}/dia/{dia}', [AniversariantesController::class, 'listarDiaEspecifico'])->name('mes.dia_especifico');
+
+Route::get('/{codpes}', [AniversariantesController::class, 'show']);

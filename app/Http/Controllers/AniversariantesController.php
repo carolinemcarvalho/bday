@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Util\ReplicadoTemp;
 use Uspdev\Replicado\Pessoa;
-
+use Uspdev\Wsfoto;
 
 class AniversariantesController extends Controller
 {
@@ -57,5 +57,17 @@ class AniversariantesController extends Controller
         $request->flash();
 
         return view('aniversariantes.dia', compact('aniversariantes', 'vinculos', 'mes', 'dia'));
+    }
+
+    public function show(int $codpes){
+        $foto = Wsfoto::obter($codpes);
+
+        $pessoa = Pessoa::dump($codpes);
+
+        $vinculo = Pessoa::vinculos($codpes);
+
+        $email = Pessoa::email($codpes);
+
+        return view('aniversariantes.show', compact('foto', 'pessoa', 'vinculo', 'email'));
     }
 }
