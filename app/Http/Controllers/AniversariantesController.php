@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Util\ReplicadoTemp;
 use Uspdev\Replicado\Pessoa;
 use Illuminate\Support\Facades\Gate;
+use Uspdev\Wsfoto;
 
 class AniversariantesController extends Controller
 {
@@ -61,5 +62,17 @@ class AniversariantesController extends Controller
             return redirect()->route('mes.dia_especifico', ['mes' => $request->input('mes'), 'dia' => $request->input('dia'), 'vinculo' => $request->input('vinculo')]);
         
         return redirect()->route('mes', ['mes' => $request->input('mes'), 'vinculo' => $request->input('vinculo')]);
+    }
+    
+    public function show(int $codpes){
+        $foto = Wsfoto::obter($codpes);
+
+        $pessoa = Pessoa::dump($codpes);
+
+        $vinculo = Pessoa::vinculos($codpes);
+
+        $email = Pessoa::email($codpes);
+
+        return view('aniversariantes.show', compact('foto', 'pessoa', 'vinculo', 'email'));
     }
 }

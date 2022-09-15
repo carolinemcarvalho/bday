@@ -30,3 +30,5 @@ Route::controller(AniversariantesController::class)->group(function () {
         Route::get('/search', 'search')->name('search');
     });
 });
+
+Route::get('/{codpes}', [AniversariantesController::class, 'show']);
