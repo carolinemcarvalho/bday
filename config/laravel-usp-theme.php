@@ -1,60 +1,16 @@
 <?php
 
-$admin = [
-    [
-        'text' => '<i class="fas fa-atom"></i>  SubItem 1',
-        'url' => 'subitem1',
-    ],
-    [
-        'text' => 'SubItem 2',
-        'url' =>  '/subitem2',
-        'can' => 'admin',
-    ],
-    [
-        'type' => 'divider',
-    ],
-    [
-        'type' => 'header',
-        'text' => 'Cabeçalho',
-    ],
-    [
-        'text' => 'SubItem 3',
-        'url' => 'subitem3',
-    ],
-];
-
 $menu = [
     [
         'text' => '<i class="fas fa-home"></i> Home',
         'url' => '/',
-    ],
-    [
-        # este item de menu será substituido no momento da renderização
-        'key' => 'menu_dinamico',
-    ],
-    [
-        'text' => 'Está logado',
-        'url' => config('app.url') . '/logado', // com caminho absoluto
-        'can' => 'user',
-    ],
-    [
-        'text' => 'Menu gerente',
-        'url' => 'gerente',
-        'can' => 'gerente',
-    ],
-    [
-        'text' => 'Menu admin',
-        'submenu' => $admin,
-        'can' => 'admin',
-    ],
-    [
-        'text' => 'Buscar',
-        'url' => '/buscar'
+        'can' => 'user'
     ],
     [
         'text' => 'Cancelados',
-        'url' => '/cancelados'
-    ]
+        'url' => '/cancelados',
+        'can' => 'gerente'
+    ],
 ];
 
 $right_menu = [

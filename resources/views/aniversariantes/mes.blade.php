@@ -5,7 +5,7 @@
 @endsection
 
 @section('content')
-<form action="/mes" method="get" class="form-inline">
+<form action="{{route('search')}}" method="get" class="form-inline">
         
     @include('partials.select-vinculo', ['dia' => null])
 
