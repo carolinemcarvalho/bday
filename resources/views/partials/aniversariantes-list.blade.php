@@ -11,9 +11,9 @@
         </tr>
     </thead>
     <tbody>
-        @foreach ($aniversariantes as $aniversariante)   
+        @foreach ($aniversariantes as $aniversariante)
             <tr class="pessoa-row" data-codpes="{{$aniversariante['codpes']}}">
-                <td>{{$aniversariante['nompesttd']}}</td>
+                <td><a href="/{{$aniversariante['codpes']}}">{{$aniversariante['nompesttd']}}</a></td>
                 <td>{{$aniversariante['codpes']}}</td>
                 <td>{{$aniversariante['tipvinext']}}</td>
                 <td>{{$aniversariante['codema']}}</td>
@@ -22,19 +22,3 @@
         @endforeach
     </tbody>
 </table>
-
-@section('javascripts_bottom')
-    <script>
-        let row = document.querySelectorAll('.pessoa-row');
-   
-        row.forEach(pessoa => {
-            pessoa.addEventListener('click', () => {
-                location = '/' + pessoa.dataset.codpes;
-           });
-
-           pessoa.addEventListener('mouseover', () =>{
-                pessoa.style.cursor = 'pointer';
-           });
-        });
-    </script>
-@endsection
