@@ -65,6 +65,7 @@ class AniversariantesController extends Controller
     }
     
     public function show(int $codpes){
+        $this->authorize('gerente');
         $foto = Wsfoto::obter($codpes);
 
         $pessoa = Pessoa::dump($codpes);
@@ -72,7 +73,7 @@ class AniversariantesController extends Controller
         $vinculo = Pessoa::vinculos($codpes);
 
         $email = Pessoa::email($codpes);
-
-        return view('aniversariantes.show', compact('foto', 'pessoa', 'vinculo', 'email'));
+        
+        return compact('pessoa', 'vinculo', 'email', 'foto');
     }
 }
