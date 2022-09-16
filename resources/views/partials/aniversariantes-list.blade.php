@@ -34,7 +34,7 @@
         </div>
         <div class="container">
             <div class="modal-body card-body row">
-                    <div class="col d-flex justify-content-center">
+                    <div class="col d-flex justify-content-center align-items-center">
                         <img id="foto" class="img-thumbnail" style="height: 18em">
                     </div>
                     <div class="col d-flex align-items-center">
@@ -66,15 +66,23 @@
                 dtanas: document.querySelector('#dtanas'),
             },
          pessoas = document.querySelectorAll('.pessoa-row'),
-         nascimento;
+         nascimento, vinculoText;
 
-        pessoas.forEach(pessoa => {
+         pessoas.forEach(pessoa => {
 
             pessoa.addEventListener('click', (e) => {
                 $.get('/' + pessoa.dataset.codpes, function(response){
                     PessoaCard.foto.src = "data:image/png;base64, " + response['foto'];
                     PessoaCard.nome.innerHTML = response['pessoa']['nompesttd'];
-                    PessoaCard.vinculo.innerHTML = response['vinculo'];
+                    
+                    // Lista os vinculos da pessoa
+                    vinculoText = "";
+                    response['vinculo'].forEach(vin => {
+                            vinculoText += "&bull; " + vin + "<br>";
+                        });
+                    PessoaCard.vinculo.innerHTML = vinculoText;
+
+                    console.log(response['vinculo']);
                     PessoaCard.codpes.innerHTML = response['pessoa']['codpes'];
                     PessoaCard.email.innerHTML = response['email'];
                     nascimento = new Date(response['pessoa']['dtanas']);
