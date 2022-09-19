@@ -34,7 +34,7 @@
         </div>
         <div class="container">
             <div class="modal-body card-body row">
-                    <div class="col d-flex justify-content-center align-items-center">
+                    <div class="col-md-auto d-flex justify-content-center align-items-center">
                         <img id="foto" class="img-thumbnail" style="height: 18em">
                     </div>
                     <div class="col d-flex align-items-center">
@@ -55,7 +55,7 @@
   </div>
 
   @section('javascripts_bottom')
-      @parent        
+      @parent
       <script>
         let PessoaCard = {
                 foto: document.querySelector('#foto'),
@@ -74,7 +74,7 @@
                 $.get('/' + pessoa.dataset.codpes, function(response){
                     PessoaCard.foto.src = "data:image/png;base64, " + response['foto'];
                     PessoaCard.nome.innerHTML = response['pessoa']['nompesttd'];
-                    
+
                     // Lista os vinculos da pessoa
                     vinculoText = "";
                     response['vinculo'].forEach(vin => {
@@ -86,10 +86,10 @@
                     PessoaCard.codpes.innerHTML = response['pessoa']['codpes'];
                     PessoaCard.email.innerHTML = response['email'];
                     nascimento = new Date(response['pessoa']['dtanas']);
-                    PessoaCard.dtanas.innerHTML = nascimento.toLocaleDateString('pt-BR'); 
+                    PessoaCard.dtanas.innerHTML = nascimento.toLocaleDateString('pt-BR');
                 });
             });
         });
-        
+
       </script>
   @endsection
