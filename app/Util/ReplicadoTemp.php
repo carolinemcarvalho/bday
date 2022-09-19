@@ -1,6 +1,7 @@
 <?php
 
 // TODO 02/09/2022 - ECAdev @alecosta: No futuro irá para (uspdev/replicado)
+// TODO 19/09/2022 - ECAdev @alecosta: Usar alias para nomes das tabelas
 
 namespace App\Util;
 use Uspdev\Replicado\DB;
