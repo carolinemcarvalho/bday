@@ -1,11 +1,11 @@
 <?php
 
 $menu = [
-    [
-        'text' => '<i class="fas fa-home"></i> Home',
-        'url' => '/',
-        'can' => 'user'
-    ],
+    // [
+    //     'text' => '<i class="fas fa-home"></i> Home',
+    //     'url' => '/',
+    //     'can' => 'user'
+    // ],
     [
         'text' => 'Cancelados',
         'url' => '/cancelados',
@@ -18,13 +18,14 @@ $right_menu = [
         // menu utilizado para views da biblioteca senhaunica-socialite.
         'key' => 'senhaunica-socialite',
     ],
-    [
-        'text' => '<i class="fas fa-cog"></i>',
-        'title' => 'Configurações',
-        'target' => '_blank',
-        'url' => config('app.url') . '/item1',
-        'align' => 'right',
-    ],
+    // [
+    //     'text' => '<i class="fas fa-cog"></i>',
+    //     'title' => 'Configurações',
+    //     'target' => '_blank',
+    //     'url' => config('app.url') . '/item1',
+    //     'align' => 'right',
+    //     'can' => 'admin',
+    // ],
 ];
 
 
@@ -33,7 +34,7 @@ return [
     # valor pode ser substituido pela aplicação.
     'title' => config('app.name'),
 
-    # USP_THEME_SKIN deve ser colocado no .env da aplicação 
+    # USP_THEME_SKIN deve ser colocado no .env da aplicação
     'skin' => env('USP_THEME_SKIN', 'uspdev'),
 
     # chave da sessão. Troque em caso de colisão com outra variável de sessão.
