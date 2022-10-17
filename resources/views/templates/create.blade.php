@@ -1,0 +1,52 @@
+@extends('layouts.app')
+
+@section('title')
+    Criar Template - BDay
+@endsection
+
+@section('content')
+
+<a class="btn btn-light" href="{{url()->previous()}}">Voltar</a>
+    <form class="mx-auto w-25 shadow rounded p-4" method="POST" action="{{route('templates.store')}}" enctype="multipart/form-data"> 
+        @csrf
+        <div class="form-group">
+          <label for="de_nome">Nome do Remetente</label>
+          <input type="text" class="form-control" id="de_nome" name="de_nome">
+        </div>
+        <div class="form-group">
+          <label for="de_email">E-mail do Remetente</label>
+          <input type="email" class="form-control" id="de_email" name="de_email">
+        </div>
+        <div class="form-group">
+            <label for="para">Vínculo Destinatário</label>
+            <select id="para" name="para" placeholder="slkdj" class="form-control">
+                <option selected hidden disable>Selecione o vínculo</option>
+                @foreach ($vinculos as $vinculo)
+                    <option value="{{$vinculo['tipvinext']}}">{{$vinculo['tipvinext']}}</option>
+                @endforeach
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="assunto">Assunto do E-mail</label>
+            <input type="text" class="form-control" id="assunto" name="assunto">
+        </div>
+        <div class="form-group">
+            <label for="fundo">Imagem de Fundo</label>
+            <input type="file" accept="image/*" class="form-control-file" id="fundo" name="fundo">
+        </div>
+        <div class="form-group">
+            <label for="corpo">Corpo do E-mail</label>
+            <textarea class="form-control" name="corpo" id="corpo" rows="5"></textarea>
+        </div>
+        <div class="form-group">
+            <label for="cor">Cor da Fonte (Hexadecimal)</label>
+            <input type="text" name="cor" id="cor" class="form-control" placeholder="#FFFFFF">
+        </div>      
+        <div class="d-flex justify-content-between">
+            <button type="submit" class="btn btn-success">Criar template</button>
+            <button class="btn btn-primary">Enviar e-mail teste</button>
+        </div>
+        
+      </form>
+
+@endsection

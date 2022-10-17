@@ -15,9 +15,14 @@ $menu = [
 
 $right_menu = [
     [
+        'text' => '<i class="fas fa-pen"></i> Templates',
+        'url' => '/templates',
+        'can' => 'gerente'
+    ],
+    [
         // menu utilizado para views da biblioteca senhaunica-socialite.
         'key' => 'senhaunica-socialite',
-    ],
+    ]
     // [
     //     'text' => '<i class="fas fa-cog"></i>',
     //     'title' => 'Configurações',

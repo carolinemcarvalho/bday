@@ -1,0 +1,107 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Http\Requests\StoreTemplateRequest;
+use App\Http\Requests\UpdateTemplateRequest;
+use App\Models\Template;
+use Uspdev\Replicado\Pessoa;
+
+class TemplateController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index()
+    {
+        $this->authorize('gerente');
+        $templates = Template::all();
+        return view('templates.index', compact('templates'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create()
+    {
+        $vinculos = Pessoa::tiposVinculos(config('bday.codigoUnidade'));
+
+        return view('templates.create', compact('vinculos'));
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \App\Http\Requests\StoreTemplateRequest  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(StoreTemplateRequest $request)
+    {   
+       $this->authorize('gerente');
+       
+        $template = new Template();
+        $template->de_nome = $request->input('de_nome');
+        $template->de_email = $request->input('de_email');
+        $template->para = $request->input('para');
+        $template->assunto = $request->input('assunto');
+        $template->corpo = $request->input('corpo');
+        $cor = $request->input('cor') != null ? $request->input('cor') : '#FFFFFF';
+        $template->cor = $cor;
+        $image = $request->file('fundo');
+        $filename = date('d-m-Y-H:i').".".$image->getClientOriginalExtension();
+        $image->storeAs('public/imagens', $filename); 
+        $template->fundo = $filename;
+        $template->save();
+        session()->flash('sucesso', 'Template criado com sucesso!');
+        return redirect()->route('templates.index');
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  \App\Models\Template  $template
+     * @return \Illuminate\Http\Response
+     */
+    public function show(Template $template)
+    {
+        return view('templates.show', compact('template'));
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  \App\Models\Template  $template
+     * @return \Illuminate\Http\Response
+     */
+    public function edit(Template $template)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \App\Http\Requests\UpdateTemplateRequest  $request
+     * @param  \App\Models\Template  $template
+     * @return \Illuminate\Http\Response
+     */
+    public function update(UpdateTemplateRequest $request, Template $template)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  \App\Models\Template  $template
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy(Template $template)
+    {
+        //
+    }
+}

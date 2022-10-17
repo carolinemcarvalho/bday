@@ -64,11 +64,16 @@ class AniversariantesController extends Controller
         return redirect()->route('mes', ['mes' => $request->input('mes'), 'vinculo' => $request->input('vinculo')]);
     }
     
-    public function show(int $codpes){
+    public function show($codpes){
         $this->authorize('gerente');
-        $foto = Wsfoto::obter($codpes);
+
+        if(!is_numeric($codpes)) return abort(404);
 
         $pessoa = Pessoa::dump($codpes);
+
+        if(!$pessoa) return abort(404);
+
+        $foto = Wsfoto::obter($codpes);
 
         $vinculo = Pessoa::vinculos($codpes);
 
