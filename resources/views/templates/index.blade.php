@@ -14,11 +14,11 @@
         <a href="{{route('templates.create')}}" class="btn btn-success">Criar Template</a>
         
     </div>
-    <h3 class="mt-3">Templates</h3>
-    <div class="container">
-    @if (count($templates) < 0)
-        <div>Não há templates cadastrados.</div>
+    <h3 class="mt-4">Templates</h3>
+    @if (count($templates) == 0)
+        <div class="alert alert-info mt-2 d-inline-block">Não há templates cadastrados.</div>
     @endif
+    <div class="container">
     <div class="row row-cols-4 g-4 p-4">
         @foreach ($templates as $template)
             <div class="card col-md-3 mx-md-3 mb-3 p-0">
