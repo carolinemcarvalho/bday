@@ -67,7 +67,9 @@ class TemplateController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function show(Template $template)
-    {
+    {   
+        $this->authorize('gerente');
+
         return view('templates.show', compact('template'));
     }
 
@@ -78,8 +80,12 @@ class TemplateController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function edit(Template $template)
-    {
-        //
+    {   
+        $this->authorize('gerente');
+
+        $vinculos = Pessoa::tiposVinculos(config('bday.codigoUnidade'));
+
+        return view('templates.edit', compact('template', 'vinculos'));
     }
 
     /**
@@ -91,7 +97,22 @@ class TemplateController extends Controller
      */
     public function update(UpdateTemplateRequest $request, Template $template)
     {
-        //
+        $this->authorize('gerente');
+
+        $template->de_nome = $request->input('de_nome');
+        $template->de_email = $request->input('de_email');
+        $template->para = $request->input('para');
+        $template->assunto = $request->input('assunto');
+        $template->corpo = $request->input('corpo');
+        $cor = $request->input('cor') != null ? $request->input('cor') : '#FFFFFF';
+        $template->cor = $cor;
+        $image = $request->file('fundo');
+        $filename = date('d-m-Y-H:i').".".$image->getClientOriginalExtension();
+        $image->storeAs('public/imagens', $filename); 
+        $template->fundo = $filename;
+        $template->save();
+        session()->flash('alterado', 'Template alterado com sucesso!');
+        return redirect()->route('templates.show', [$template->id]);
     }
 
     /**

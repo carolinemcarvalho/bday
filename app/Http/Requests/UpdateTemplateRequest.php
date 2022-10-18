@@ -13,7 +13,7 @@ class UpdateTemplateRequest extends FormRequest
      */
     public function authorize()
     {
-        return false;
+        return true;
     }
 
     /**
@@ -24,7 +24,12 @@ class UpdateTemplateRequest extends FormRequest
     public function rules()
     {
         return [
-            //
+            'de_nome' => 'required',
+            'de_email' => 'required|email',
+            'para' => 'required',
+            'assunto' => 'required',
+            'fundo' => 'required|image',
+            'corpo' => 'required'
         ];
     }
 }

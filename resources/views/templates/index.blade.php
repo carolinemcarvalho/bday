@@ -33,7 +33,7 @@
                     <div class="d-flex align-items-center justify-content-end">
                     <div class="btn-group mt-3">
                       <a type="button" href="{{route('templates.show', [$template->id])}}" class="btn btn-sm btn-primary">Visualizar</a>
-                      <button type="button" class="btn btn-sm btn-warning text-white">Editar</button>
+                      <a type="button" href="{{route('templates.edit', [$template->id])}}" class="btn btn-sm btn-warning text-white">Editar</a>
                     </div>
                     </div>
                 </div>

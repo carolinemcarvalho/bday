@@ -32,6 +32,7 @@
         </div>
         <div class="form-group">
             <label for="fundo">Imagem de Fundo</label>
+            <img alt="Imagem de fundo" class="img-thumbnail mb-2" id="imagem-atual" style="display: none">
             <input type="file" accept="image/*" class="form-control-file" id="fundo" name="fundo">
         </div>
         <div class="form-group">
@@ -49,4 +50,24 @@
         
       </form>
 
+@endsection
+
+@section('javascripts_bottom')
+    @parent
+    <script>
+    // Mostra a imagem quando é selecionada.
+    $('#fundo').change(function(e){
+        if(FileReader){
+            let selectedFile = e.target.files[0];
+            let reader = new FileReader();
+
+            reader.onload = function(event){
+                $('#imagem-atual').attr('src', event.target.result);
+                $('#imagem-atual').css('display', 'block');
+            }
+            reader.readAsDataURL(selectedFile);
+
+        }
+    });
+    </script>
 @endsection
