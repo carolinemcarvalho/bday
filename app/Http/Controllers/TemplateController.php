@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreTemplateRequest;
 use App\Http\Requests\UpdateTemplateRequest;
 use App\Models\Template;
+use Illuminate\Support\Facades\Storage;
 use Uspdev\Replicado\Pessoa;
 
 class TemplateController extends Controller
@@ -98,7 +99,7 @@ class TemplateController extends Controller
     public function update(UpdateTemplateRequest $request, Template $template)
     {
         $this->authorize('gerente');
-
+        
         $template->de_nome = $request->input('de_nome');
         $template->de_email = $request->input('de_email');
         $template->para = $request->input('para');
@@ -123,6 +124,9 @@ class TemplateController extends Controller
      */
     public function destroy(Template $template)
     {
-        //
+        $template->delete();
+        Storage::delete('public/imagens/'.$template->fundo);
+        session()->flash('sucesso', 'Template deletado com sucesso!');
+        return redirect()->route('templates.index');
     }
 }
