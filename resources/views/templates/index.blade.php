@@ -5,11 +5,7 @@
 @endsection
 
 @section('content')
-    @if (session()->has('sucesso'))
-    <div class="alert alert-success">
-        {{ session('sucesso') }}
-    </div>
-    @endif
+    @include('partials.messages')
     <div>
         <a href="{{route('templates.create')}}" class="btn btn-success">Criar Template</a>
         

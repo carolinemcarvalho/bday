@@ -54,10 +54,10 @@ class TemplateController extends Controller
         $template->cor = $cor;
         $image = $request->file('fundo');
         $filename = date('d-m-Y-H:i').".".$image->getClientOriginalExtension();
-        $image->storeAs('public/imagens', $filename); 
+        $image->storeAs('public/imagens/', $filename); 
         $template->fundo = $filename;
         $template->save();
-        session()->flash('sucesso', 'Template criado com sucesso!');
+        session()->flash('success', 'Template criado com sucesso!');
         return redirect()->route('templates.index');
     }
 
@@ -107,12 +107,17 @@ class TemplateController extends Controller
         $template->corpo = $request->input('corpo');
         $cor = $request->input('cor') != null ? $request->input('cor') : '#FFFFFF';
         $template->cor = $cor;
-        $image = $request->file('fundo');
-        $filename = date('d-m-Y-H:i').".".$image->getClientOriginalExtension();
-        $image->storeAs('public/imagens', $filename); 
-        $template->fundo = $filename;
+        
+        if($request->file('fundo') != null){
+            $image = $request->file('fundo');
+            $filename = date('d-m-Y-H:i').".".$image->getClientOriginalExtension();
+            Storage::delete('public/imagens/'.$template->fundo);
+            $image->storeAs('public/imagens/', $filename);
+            $template->fundo = $filename;
+        }
+
         $template->save();
-        session()->flash('alterado', 'Template alterado com sucesso!');
+        session()->flash('success', 'Template alterado com sucesso!');
         return redirect()->route('templates.show', [$template->id]);
     }
 
@@ -126,7 +131,7 @@ class TemplateController extends Controller
     {
         $template->delete();
         Storage::delete('public/imagens/'.$template->fundo);
-        session()->flash('sucesso', 'Template deletado com sucesso!');
+        session()->flash('success', 'Template deletado com sucesso!');
         return redirect()->route('templates.index');
     }
 }

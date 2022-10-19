@@ -6,21 +6,23 @@
 
 @section('content')
 
+@include('partials.messages')
+
 <a class="btn btn-light" href="{{url()->previous()}}">Voltar</a>
     <form class="mx-auto w-25 shadow rounded p-4" method="POST" action="{{route('templates.store')}}" enctype="multipart/form-data"> 
         @csrf
         <div class="form-group">
           <label for="de_nome">Nome do Remetente</label>
-          <input type="text" class="form-control" id="de_nome" name="de_nome">
+          <input type="text" class="form-control" id="de_nome" name="de_nome" required>
         </div>
         <div class="form-group">
           <label for="de_email">E-mail do Remetente</label>
-          <input type="email" class="form-control" id="de_email" name="de_email">
+          <input type="email" class="form-control" id="de_email" name="de_email" required>
         </div>
         <div class="form-group">
             <label for="para">Vínculo Destinatário</label>
-            <select id="para" name="para" placeholder="slkdj" class="form-control">
-                <option selected hidden disable>Selecione o vínculo</option>
+            <select id="para" name="para" class="form-control" required>
+                <option value="" selected hidden disable>Selecione o vínculo</option>
                 @foreach ($vinculos as $vinculo)
                     <option value="{{$vinculo['tipvinext']}}">{{$vinculo['tipvinext']}}</option>
                 @endforeach
@@ -28,16 +30,16 @@
         </div>
         <div class="form-group">
             <label for="assunto">Assunto do E-mail</label>
-            <input type="text" class="form-control" id="assunto" name="assunto">
+            <input type="text" class="form-control" id="assunto" name="assunto" required>
         </div>
         <div class="form-group">
             <label for="fundo">Imagem de Fundo</label>
             <img alt="Imagem de fundo" class="img-thumbnail mb-2" id="imagem-atual" style="display: none">
-            <input type="file" accept="image/*" class="form-control-file" id="fundo" name="fundo">
+            <input type="file" accept="image/*" class="form-control-file" id="fundo" name="fundo" required>
         </div>
         <div class="form-group">
             <label for="corpo">Corpo do E-mail</label>
-            <textarea class="form-control" name="corpo" id="corpo" rows="5"></textarea>
+            <textarea class="form-control" name="corpo" id="corpo" rows="5" required></textarea>
         </div>
         <div class="form-group">
             <label for="cor">Cor da Fonte (Hexadecimal)</label>

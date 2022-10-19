@@ -28,7 +28,6 @@ class UpdateTemplateRequest extends FormRequest
             'de_email' => 'required|email',
             'para' => 'required',
             'assunto' => 'required',
-            'fundo' => 'required|image',
             'corpo' => 'required'
         ];
     }
