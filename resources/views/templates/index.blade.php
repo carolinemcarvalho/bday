@@ -10,43 +10,45 @@
         <a href="{{route('templates.create')}}" class="btn btn-success">Criar Template</a>
         
     </div>
-    <h3 class="mt-4">Templates</h3>
+    <h3 class="mt-4 mb-3">Templates</h3>
     @if (count($templates) == 0)
         <div class="alert alert-info mt-2 d-inline-block">Não há templates cadastrados.</div>
     @endif
-    <div class="container">
-    <div class="row row-cols-4 g-4 p-4">
+    <section class="d-flex flex-wrap mx-auto" style="width: 200vh">
         @foreach ($templates as $template)
-            <div class="card col-md-3 mx-md-3 mb-3 p-0">
-                <div class="card-img-top">
-                <img src="{{asset('storage/imagens/'.$template->fundo)}}" width="100%" height="250">
-            </div>
-                <div class="card-body">
-                    <div>
-                    <h5 class="card-text">{{$template->assunto}}</h5>
-                    <p class="card-text texto-card">{{$template->corpo}}</p>
-                    </div>
-                    <div class="d-flex align-items-center justify-content-end">
-                    <div class="btn-group mt-3">
-                      <a type="button" href="{{route('templates.show', [$template->id])}}" class="btn btn-sm btn-primary">Visualizar</a>
-                      <a type="button" href="{{route('templates.edit', [$template->id])}}" class="btn btn-sm btn-warning text-white">Editar</a>
-                    </div>
+            <article class="mx-1 mb-2">
+                <div class="card" style="width: 18rem; height: 30rem">
+                    <img src="{{asset('storage/imagens/'.$template->fundo)}}" alt="Fundo do email" class="card-img-top" height=300>
+                    <div class="card-body d-flex flex-column">
+                        <p class="card-text texto-card">{{$template->corpo}}</p>
+                        <div class="d-flex align-items-center justify-content-end mt-auto">
+                            <div class="btn-group mt-3">
+                                <a type="button" href="{{route('templates.show', [$template->id])}}" class="btn btn-sm btn-primary">Visualizar</a>
+                                <a type="button" href="{{route('templates.edit', [$template->id])}}" class="btn btn-sm btn-warning text-white">Editar</a>
+                            </div>
+                        </div>
                     </div>
                 </div>
-            </div>
+            </article>
         @endforeach
-    </div>
-</div>
+    </section>
+    <nav class="d-flex justify-content-center">
+        {!!$templates->links()!!}
+    </nav>
+
+    
 @endsection
+
 
 @section('styles')
     <style>
+        /* Mostrar 3 linhas do corpo do texto nos cards */
         .texto-card{
             display: block; 
             display: -webkit-box;
             max-width: 250px;
             font-size: 20dp;
-            -webkit-line-clamp: 2;
+            -webkit-line-clamp: 3; 
             -webkit-box-orient: vertical;
             overflow: hidden;
             text-overflow: ellipsis;

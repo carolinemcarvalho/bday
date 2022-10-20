@@ -18,7 +18,7 @@ class TemplateController extends Controller
     public function index()
     {
         $this->authorize('gerente');
-        $templates = Template::all();
+        $templates = Template::paginate(12);
         return view('templates.index', compact('templates'));
     }
 
