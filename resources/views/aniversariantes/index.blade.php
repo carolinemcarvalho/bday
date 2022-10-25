@@ -7,15 +7,11 @@
 @section('content')
 @can('gerente')
 
+@include('partials.messages')
+
 <div class="alerta alert-message alert alert-danger" style="display: none">
     Por favor, selecione um vínculo.
 </div>
-
-@if ($errors->has('vinculo'))
-    <div class="alert alert-danger">
-        {{$errors->first('vinculo')}}
-    </div>
-@endif
 
 <div class="formulario">
     <form action="{{route('search')}}" method="get" class="form-vinculo form-inline" submit="hl" novalidate>

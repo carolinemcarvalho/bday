@@ -3,7 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AniversariantesController;
 use App\Http\Controllers\IndexController;
-use Illuminate\Http\Request;
+use App\Http\Controllers\TemplateController;
 
 /*
 |--------------------------------------------------------------------------
@@ -30,5 +30,7 @@ Route::controller(AniversariantesController::class)->group(function () {
         Route::get('/search', 'search')->name('search');
     });
 });
+
+Route::resource('/templates', TemplateController::class);
 
 Route::get('/{codpes}', [AniversariantesController::class, 'show']);
