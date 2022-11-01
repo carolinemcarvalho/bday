@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AniversariantesController;
+use App\Http\Controllers\EmailController;
 use App\Http\Controllers\IndexController;
 use App\Http\Controllers\TemplateController;
 
@@ -30,6 +31,8 @@ Route::controller(AniversariantesController::class)->group(function () {
         Route::get('/search', 'search')->name('search');
     });
 });
+
+Route::match(['post', 'put'],'/email/{template?}', [EmailController::class, 'enviarEmailTeste'])->name('email.send-test');
 
 Route::resource('/templates', TemplateController::class);
 
