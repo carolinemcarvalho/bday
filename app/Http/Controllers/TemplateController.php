@@ -129,6 +129,8 @@ class TemplateController extends Controller
      */
     public function destroy(Template $template)
     {
+        $this->authorize('gerente');
+
         $template->delete();
         Storage::delete('public/imagens/'.$template->fundo);
         session()->flash('success', 'Template deletado com sucesso!');

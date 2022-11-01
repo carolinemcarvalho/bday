@@ -8,8 +8,8 @@
 
 @include('partials.messages')
 
-<a class="btn btn-light" href="{{url()->previous()}}">Voltar</a>
-    <form class="mx-auto w-25 shadow rounded p-4" method="POST" action="{{route('templates.store')}}" enctype="multipart/form-data"> 
+<a class="btn btn-light" href="{{route('templates.index')}}">Voltar</a>
+    <form class="mx-auto w-25 shadow rounded p-4" method="POST" action="{{route('templates.store')}}" enctype="multipart/form-data" id="template-form"> 
         @csrf
         <div class="form-group">
           <label for="de_nome">Nome do Remetente</label>
@@ -47,7 +47,7 @@
         </div>      
         <div class="d-flex justify-content-between">
             <button type="submit" class="btn btn-success">Criar template</button>
-            <button class="btn btn-primary">Enviar e-mail teste</button>
+            <button type="button" class="btn btn-primary btn-enviar-teste">Enviar e-mail teste</button>
         </div>
         
       </form>
@@ -69,6 +69,27 @@
             }
             reader.readAsDataURL(selectedFile);
 
+        }
+    });
+
+    //Envia email teste de forma assíncrona.
+    $('.btn-enviar-teste').click(() => {
+        let form = document.querySelector("#template-form");
+
+        if(form.reportValidity()){
+            let formData = new FormData(form);
+
+            $.ajax({
+                url: "/email",
+                data: formData,
+                type: "POST",
+                contentType: false,
+                processData: false,
+                beforeSend: () => {
+                    alert("Enviando e-mail teste para " + "{{Auth::user()->email}}");
+                }
+            })
+            .fail((response) => {alert(Object.values(response.responseJSON.errors)[0]);});
         }
     });
     </script>
