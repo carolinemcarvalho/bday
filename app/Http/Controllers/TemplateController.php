@@ -53,7 +53,7 @@ class TemplateController extends Controller
         $cor = $request->input('cor') != null ? $request->input('cor') : '#FFFFFF';
         $template->cor = $cor;
         $image = $request->file('fundo');
-        $filename = date('d-m-Y-H:i').".".$image->getClientOriginalExtension();
+        $filename = date('d-m-Y-H:i:s').".".$image->getClientOriginalExtension();
         $image->storeAs('public/imagens/', $filename); 
         $template->fundo = $filename;
         $template->save();
@@ -110,7 +110,7 @@ class TemplateController extends Controller
         
         if($request->file('fundo') != null){
             $image = $request->file('fundo');
-            $filename = date('d-m-Y-H:i').".".$image->getClientOriginalExtension();
+            $filename = date('d-m-Y-H:i:s').".".$image->getClientOriginalExtension();
             Storage::delete('public/imagens/'.$template->fundo);
             $image->storeAs('public/imagens/', $filename);
             $template->fundo = $filename;

@@ -77,7 +77,24 @@
     </div>
 
 </form>
-      
+      <div class="fixed-top bg-primary" style="height: 4px; display: none; width: 0" id="progress-bar"></div>
+
+      <!-- Modal -->
+    <div class="modal fade" id="alert-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true" >
+        <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+            <h5 class="modal-title">Aviso</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+            </div>
+            <div class="modal-body">
+                E-mail enviado para {{Auth::user()->email}}.
+            </div>
+        </div>
+        </div>
+    </div>
 @endsection
 
 @section('javascripts_bottom')
@@ -111,8 +128,16 @@
                 contentType: false,
                 processData: false,
                 beforeSend: () => {
-                    alert("Enviando e-mail teste para " + "{{Auth::user()->email}}");
+                    $('#progress-bar').css('display', 'block');
+                    $('#progress-bar').animate({width: "60%"}, 1500);
                 }
+            })
+            .done((response) => {
+                $('#progress-bar').animate({width:'100%'}, () => {
+                    $('#progress-bar').css('display', 'none'); 
+                    $('#progress-bar').css('width', '0'); 
+                    $("#alert-modal").modal('toggle');
+                })
             })
             .fail((response) => {alert(Object.values(response.responseJSON.errors)[0])});
         }
