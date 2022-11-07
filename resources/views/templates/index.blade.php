@@ -18,7 +18,7 @@
         @foreach ($templates as $template)
             <article class="mx-1 mb-2">
                 <div class="card" style="width: 18rem; height: 30rem">
-                    <img src="{{asset('storage/imagens/'.$template->fundo)}}" alt="Fundo do email" class="card-img-top" height=300>
+                    <img src="{{asset('storage/imagens/'.$template->fundo)}}" alt="{{$template->fundo}}" class="card-img-top" height=300>
                     <div class="card-body d-flex flex-column">
                         <p class="card-text texto-card">{{$template->corpo}}</p>
                         <div class="d-flex align-items-center justify-content-end mt-auto">
