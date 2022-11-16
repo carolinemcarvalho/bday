@@ -17,10 +17,12 @@
     <section class="d-flex flex-wrap mx-auto" style="width: 200vh">
         @foreach ($templates as $template)
             <article class="mx-1 mb-2">
-                <div class="card" style="width: 18rem; height: 30rem">
+                <div class="card" style="width: 18rem; height: 32rem">
                     <img src="{{asset('storage/imagens/'.$template->fundo)}}" alt="Fundo do email" class="card-img-top" height=300>
                     <div class="card-body d-flex flex-column">
+                        <b class="mb-2">Vínculo: {{$template->para}}</b>
                         <p class="card-text texto-card">{{$template->corpo}}</p>
+
                         <div class="d-flex align-items-center justify-content-end mt-auto">
                             <div class="btn-group mt-3">
                                 <a type="button" href="{{route('templates.show', [$template->id])}}" class="btn btn-sm btn-primary">Visualizar</a>
@@ -48,7 +50,7 @@
             display: -webkit-box;
             max-width: 250px;
             font-size: 20dp;
-            -webkit-line-clamp: 3; 
+            -webkit-line-clamp: 2; 
             -webkit-box-orient: vertical;
             overflow: hidden;
             text-overflow: ellipsis;

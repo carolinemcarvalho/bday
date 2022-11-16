@@ -5,11 +5,17 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreTemplateRequest;
 use App\Http\Requests\UpdateTemplateRequest;
 use App\Models\Template;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Uspdev\Replicado\Pessoa;
 
 class TemplateController extends Controller
 {
+    public function __construct()
+    {
+       $this->middleware('auth');
+    }
+    
     /**
      * Display a listing of the resource.
      *
@@ -18,6 +24,7 @@ class TemplateController extends Controller
     public function index()
     {
         $this->authorize('gerente');
+        
         $templates = Template::paginate(12);
         return view('templates.index', compact('templates'));
     }
@@ -52,13 +59,14 @@ class TemplateController extends Controller
         $template->corpo = $request->input('corpo');
         $cor = $request->input('cor') != null ? $request->input('cor') : '#FFFFFF';
         $template->cor = $cor;
+        $template->ativo = 0;
         $image = $request->file('fundo');
         $filename = date('d-m-Y-H:i').".".$image->getClientOriginalExtension();
         $image->storeAs('public/imagens/', $filename); 
         $template->fundo = $filename;
         $template->save();
         session()->flash('success', 'Template criado com sucesso!');
-        return redirect()->route('templates.index');
+        return redirect()->route('templates.show', [$template->id]);
     }
 
     /**
@@ -135,5 +143,25 @@ class TemplateController extends Controller
         Storage::delete('public/imagens/'.$template->fundo);
         session()->flash('success', 'Template deletado com sucesso!');
         return redirect()->route('templates.index');
+    }
+
+    public function ativarTemplate(Template $template){
+
+        $this->authorize('gerente');
+
+        $templateAtivoRow = DB::table('templates_ativos')->where('tipvinext', $template->para)->first();
+        $templateAtivo = Template::find($templateAtivoRow->template_id);
+        $templateAtivo->ativo = 0;
+        $templateAtivo->save();
+
+        DB::update(
+            'UPDATE templates_ativos SET template_id = ?, updated_at = ? WHERE tipvinext = ?', 
+            [$template->id, date('Y-m-d H:i:s'), $template->para]
+        );
+        $template->ativo = 1;
+        $template->save();
+
+        session()->flash('success', 'Template ativado para o vínculo: '.$template->para.'.');
+        return redirect()->route('templates.show', [$template->id]);
     }
 }

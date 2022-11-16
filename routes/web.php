@@ -34,6 +34,8 @@ Route::controller(AniversariantesController::class)->group(function () {
 
 Route::match(['post', 'put'],'/email/{template?}', [EmailController::class, 'enviarEmailTeste'])->name('email.send-test');
 
+Route::post('/template/{template}/ativar', [TemplateController::class, 'ativarTemplate'])->name('template.ativar');
+
 Route::resource('/templates', TemplateController::class);
 
 Route::get('/{codpes}', [AniversariantesController::class, 'show']);
