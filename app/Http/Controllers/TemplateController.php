@@ -139,6 +139,11 @@ class TemplateController extends Controller
     {
         $this->authorize('gerente');
 
+        if($template->ativo) {
+            session()->flash('danger', 'Não é possível excluir templates ativos.');
+            return redirect()->route('templates.edit', [$template->id]);
+        }
+
         $template->delete();
         Storage::delete('public/imagens/'.$template->fundo);
         session()->flash('success', 'Template deletado com sucesso!');
