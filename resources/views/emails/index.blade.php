@@ -16,7 +16,7 @@
         <table>
             <tr>
                 <td class="td-image" background="{{isset($message) ? $message->embed(asset('storage/imagens/'.$template->fundo)) : asset('storage/imagens/'.$template->fundo)}}" style="color: {{$template->cor}}; width:600px; max-width:100%; background-size: 100% 100%; padding: 20px; font-size: 3vw">
-                    <h3>{{$template->para}}</h3>
+                    <h4>{{$template->para}}</h4><br>
                     <p>
                         {!!nl2br($template->corpo)!!}
                     </p>
