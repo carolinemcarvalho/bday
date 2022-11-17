@@ -143,7 +143,11 @@
                     $("#alert-modal").modal('toggle');
                 })
             })
-            .fail((response) => {alert(Object.values(response.responseJSON.errors)[0])});
+            .fail((response) => {
+                alert('Não foi possível enviar o email.');
+                $('#progress-bar').css('display', 'none'); 
+                $('#progress-bar').css('width', '0'); 
+            });
         }
     });
     </script>
