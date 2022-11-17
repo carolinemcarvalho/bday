@@ -135,7 +135,8 @@ Reinicie o **Supervisor**
 ## Histórico
 
 * 02/09/2022 - Listando aniversariantes
-* 25/10/2022 - Personalizando e-mail    
+* 25/10/2022 - Personalizando e-mail 
+* 07/11/2022 - Enviando e-mail de teste
 
 ## Todo
 

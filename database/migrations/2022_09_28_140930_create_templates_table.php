@@ -37,10 +37,8 @@ class CreateTemplatesTable extends Migration
                 'para' => $vinculo['tipvinext'],
                 'assunto' => 'Parabéns para você!',
                 'fundo' => 'bkg-anv.jpg',
-                'corpo' => 'O seu conhecimento, a sua dedicação e o seu trabalho fazem da ECA uma instituição 
-                reconhecida nacional e internacionalmente. Na data de seu aniversário queira aceitar o nosso fraterno 
-                abraço e o desejo de que você renove suas energias para novas conquistas.
-                <br>
+                'corpo' => 'O seu conhecimento, a sua dedicação e o seu trabalho fazem da ECA uma instituição reconhecida nacional e internacionalmente. Na data de seu aniversário queira aceitar o nosso fraterno abraço e o desejo de que você renove suas energias para novas conquistas.
+                
                 Feliz Aniversário!',
                 'created_at' => date('Y-m-d H:i:s'),
                 'updated_at' => date('Y-m-d H:i:s')

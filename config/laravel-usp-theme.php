@@ -6,11 +6,11 @@ $menu = [
     //     'url' => '/',
     //     'can' => 'user'
     // ],
-    [
-        'text' => 'Cancelados',
-        'url' => '/cancelados',
-        'can' => 'gerente'
-    ],
+    // [
+    //     'text' => 'Cancelados',
+    //     'url' => '/cancelados',
+    //     'can' => 'gerente'
+    // ],
 ];
 
 $right_menu = [
