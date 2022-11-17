@@ -11,6 +11,8 @@ Criada a partir do uspdev/starter.
 * Permite não receber mais e-mail
 * Lista aniversariantes
 * Exibe foto do aniversariante
+* Cria templates de e-mail padrão para cada vínculo
+* Envia e-mail teste
 
 ## Requisitos
 
@@ -137,6 +139,7 @@ Reinicie o **Supervisor**
 * 02/09/2022 - Listando aniversariantes
 * 25/10/2022 - Personalizando e-mail 
 * 07/11/2022 - Enviando e-mail de teste
+* 17/11/2022 - Permitindo selecionar templates ativos
 
 ## Todo
 
