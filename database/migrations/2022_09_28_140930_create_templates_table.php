@@ -31,12 +31,14 @@ class CreateTemplatesTable extends Migration
         //Insere um template padrão inicial para todos os vínculos.
         $vinculos = Pessoa::tiposVinculos(config('bday.codigoUnidade'));
         foreach ($vinculos as $vinculo) {
+            $filename = $vinculo['tipvinext'].'.jpg';
+            copy(public_path('storage/imagens/bkg-anv.jpg'), public_path('storage/imagens/'.$filename));
             DB::table('templates')->insert([
                 'de_nome' => 'Diretoria da Escola de Comunicações e Artes',
                 'de_email' => 'webeca@usp.br',
                 'para' => $vinculo['tipvinext'],
                 'assunto' => 'Parabéns para você!',
-                'fundo' => 'bkg-anv.jpg',
+                'fundo' => $filename,
                 'corpo' => 'O seu conhecimento, a sua dedicação e o seu trabalho fazem da ECA uma instituição reconhecida nacional e internacionalmente. Na data de seu aniversário queira aceitar o nosso fraterno abraço e o desejo de que você renove suas energias para novas conquistas.
                 
                 Feliz Aniversário!',
