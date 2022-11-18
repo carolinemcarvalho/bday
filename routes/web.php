@@ -5,6 +5,7 @@ use App\Http\Controllers\AniversariantesController;
 use App\Http\Controllers\EmailController;
 use App\Http\Controllers\IndexController;
 use App\Http\Controllers\TemplateController;
+use App\Models\Template;
 
 /*
 |--------------------------------------------------------------------------
@@ -34,7 +35,9 @@ Route::controller(AniversariantesController::class)->group(function () {
 
 Route::match(['post', 'put'],'/email/{template?}', [EmailController::class, 'enviarEmailTeste'])->name('email.send-test');
 
-Route::post('/template/{template}/ativar', [TemplateController::class, 'ativarTemplate'])->name('template.ativar');
+Route::get('/templates/filtrar', [TemplateController::class, 'filtrarTemplates'])->name('templates.filtrar');
+
+Route::post('/templates/{template}/ativar', [TemplateController::class, 'ativarTemplate'])->name('template.ativar');
 
 Route::resource('/templates', TemplateController::class);
 

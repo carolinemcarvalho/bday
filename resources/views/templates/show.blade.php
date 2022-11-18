@@ -1,9 +1,11 @@
 @extends('layouts.app')
 
+@section('title', 'Template - '.$template->para)
+
 @section('content')
     @include('partials.messages')
     <div class="d-flex justify-content-between container-fluid align-items-center">
-        <a class="btn btn-primary" href="{{route('templates.index')}}">Voltar</a>
+        <button class="btn btn-primary" onclick="history.back()">Voltar</button>
         @if ($template->ativo)
         <div class="alert-success alert mb-0">Template Ativo</div>
         @else

@@ -7,7 +7,7 @@
 @include('partials.messages')
 
 <div class="d-flex justify-content-between container-fluid align-items-center">
-    <a class="btn btn-light border" href="{{route('templates.index')}}">Voltar</a>
+    <button class="btn btn-light border" onclick="history.back()">Voltar</button>
     @if ($template->ativo)
         <div class="alert alert-danger mb-0">Este template está ativo.</div>
     @else
