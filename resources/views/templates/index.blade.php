@@ -1,14 +1,22 @@
 @extends('layouts.app')
 
-@section('title')
-    Templates - BDay
-@endsection
+@section('title', 'Templates - BDay')
 
 @section('content')
     @include('partials.messages')
-    <div>
+    <div class="d-flex">
         <a href="{{route('templates.create')}}" class="btn btn-success">Criar Template</a>
-        
+        <form action="{{route('templates.filtrar')}}" class="form-inline mx-3" id="filtro-form">
+            <select class="form-control" name="filtro">
+                <option value="todos" selected>Todos os templates</option>
+                <option value="ativos" {{old('filtro') == 'ativos' ? 'selected' : ''}}>Templates ativos</option>
+                <optgroup label="Filtrar por vínculo">
+                    @foreach ($vinculos as $vinculo)
+                        <option value="{{$vinculo['tipvinext']}}" {{ old('filtro') == $vinculo['tipvinext'] ? "selected" : ""}}>{{$vinculo['tipvinext']}}</option>
+                    @endforeach
+                </optgroup>
+            </select>
+        </form>
     </div>
     <h3 class="mt-4 mb-3">Templates</h3>
     @if (count($templates) == 0)
@@ -56,4 +64,19 @@
             text-overflow: ellipsis;
         }
     </style>
+@endsection
+
+@section('javascripts_bottom')
+    @parent
+    <script>
+        var form = document.querySelector('#filtro-form');
+
+        let filtroOptions = form.elements['filtro'].options;
+
+        for (let i = 0; i < filtroOptions.length; i++) {
+            filtroOptions[i].addEventListener('click', (event) =>{
+                form.submit();
+            });
+        }
+    </script>
 @endsection

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreTemplateRequest;
 use App\Http\Requests\UpdateTemplateRequest;
 use App\Models\Template;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Uspdev\Replicado\Pessoa;
@@ -25,8 +26,11 @@ class TemplateController extends Controller
     {
         $this->authorize('gerente');
         
+        $vinculos = Pessoa::tiposVinculos(config('bday.codigoUnidade'));
+        
         $templates = Template::paginate(12);
-        return view('templates.index', compact('templates'));
+
+        return view('templates.index', compact('templates', 'vinculos'));
     }
 
     /**
@@ -168,5 +172,30 @@ class TemplateController extends Controller
 
         session()->flash('success', 'Template ativado para o vínculo: '.$template->para.'.');
         return redirect()->route('templates.show', [$template->id]);
+    }
+
+    public function filtrarTemplates(Request $request){
+        $this->authorize('gerente');
+
+        $vinculos = Pessoa::tiposVinculos(config('bday.codigoUnidade'));
+
+        $request->flash();
+
+        $request->validate([
+            'filtro' => 'required'
+        ]);
+
+        switch ($request['filtro']) {
+            case 'todos':
+                return redirect()->route('templates.index');
+            case 'ativos':
+                $templates = Template::where('ativo', 1)
+                            ->paginate(12);
+                return view('templates.filter', compact('templates', 'vinculos'));
+            default:
+                $templates = Template::where('para', $request['filtro'])
+                ->paginate(12);
+                return view('templates.filter', compact('templates', 'vinculos'));
+        }
     }
 }
