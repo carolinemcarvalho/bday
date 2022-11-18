@@ -10,9 +10,11 @@
             <select class="form-control" name="filtro">
                 <option value="todos" selected>Todos os templates</option>
                 <option value="ativos" {{old('filtro') == 'ativos' ? 'selected' : ''}}>Templates ativos</option>
-                @foreach ($vinculos as $vinculo)
-                    <option value="{{$vinculo['tipvinext']}}" {{ old('filtro') == $vinculo['tipvinext'] ? "selected" : ""}}>{{$vinculo['tipvinext']}}</option>
-                @endforeach
+                <optgroup label="Filtrar por vínculo">
+                    @foreach ($vinculos as $vinculo)
+                        <option value="{{$vinculo['tipvinext']}}" {{ old('filtro') == $vinculo['tipvinext'] ? "selected" : ""}}>{{$vinculo['tipvinext']}}</option>
+                    @endforeach
+                </optgroup>
             </select>
         </form>
     </div>
