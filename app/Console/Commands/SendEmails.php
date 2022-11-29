@@ -1,0 +1,57 @@
+<?php
+
+namespace App\Console\Commands;
+
+use App\Models\TemplateAtivo;
+use App\Util\ReplicadoTemp;
+use Illuminate\Console\Command;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\SendMailAniversariantes;
+use PhpParser\Node\Expr\Print_;
+use Uspdev\Replicado\Pessoa;
+
+class SendEmails extends Command
+{
+    /**
+     * The name and signature of the console command.
+     *
+     * @var string
+     */
+    protected $signature = 'send:emails';
+
+    /**
+     * The console command description.
+     *
+     * @var string
+     */
+    protected $description = 'Envia e-mail de felicitação para todos os aniversariantes do dia.';
+
+    /**
+     * Create a new command instance.
+     *
+     * @return void
+     */
+    public function __construct()
+    {
+        parent::__construct();
+    }
+
+    /**
+     * Execute the console command.
+     *
+     * @return int
+     */
+    public function handle()
+    {
+        $aniversariantes = ReplicadoTemp::listarAniversariantes('todos', date('m'), date('d'));
+
+        foreach ($aniversariantes as $aniversariante) {
+            $templateAtivo = TemplateAtivo::firstWhere('tipvinext', $aniversariante['tipvinext']);
+            
+            if($templateAtivo)
+                Mail::to($aniversariante['codema'])->send(new SendMailAniversariantes($templateAtivo->template));
+        }
+        
+        return 0;
+    }
+}
