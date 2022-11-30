@@ -1,5 +1,5 @@
 <?php
 
 return [
-    'codigoUnidade' => env('REPLICADO_CODUNDCLG', 84)
+    'codigoUnidade' => env('REPLICADO_CODUNDCLG', 84),
 ];

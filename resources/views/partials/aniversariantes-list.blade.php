@@ -82,6 +82,7 @@
                         });
                     PessoaCard.vinculo.innerHTML = vinculoText;
 
+                    console.log(response['vinculo']);
                     PessoaCard.codpes.innerHTML = response['pessoa']['codpes'];
                     PessoaCard.email.innerHTML = response['email'];
                     nascimento = new Date(response['pessoa']['dtanas']);
