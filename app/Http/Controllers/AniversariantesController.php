@@ -20,7 +20,7 @@ class AniversariantesController extends Controller
         
         if(!Gate::allows('gerente')) return view('user.index');
 
-        $vinculos = Pessoa::tiposVinculos(config('bday.codigoUnidade'));
+        $vinculos = Pessoa::listarTiposVinculoExtenso(config('bday.codigoUnidade'));
 
         $request->flash();
 
@@ -32,7 +32,7 @@ class AniversariantesController extends Controller
 
         $aniversariantes = ReplicadoTemp::listarAniversariantes($request->input('vinculo'), $mes);
 
-        $vinculos = Pessoa::tiposVinculos(config('bday.codigoUnidade'));
+        $vinculos = Pessoa::listarTiposVinculoExtenso(config('bday.codigoUnidade'));
 
         $request->flash();
 
@@ -44,7 +44,7 @@ class AniversariantesController extends Controller
        
         $aniversariantes = ReplicadoTemp::listarAniversariantes($request->input('vinculo'), $mes, $dia);
 
-        $vinculos = Pessoa::tiposVinculos(config('bday.codigoUnidade'));
+        $vinculos = Pessoa::listarTiposVinculoExtenso(config('bday.codigoUnidade'));
 
         $request->flash();
 
