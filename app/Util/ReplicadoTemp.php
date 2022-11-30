@@ -5,30 +5,21 @@
 
 namespace App\Util;
 use Uspdev\Replicado\DB;
-use Uspdev\Replicado\Pessoa;
 
 class ReplicadoTemp
 {
     public static function listarAniversariantes(string $tipvinext, int $mes, int $dia = null){
-        $codundclg = getenv('REPLICADO_CODUNDCLGS');
+        $codundclgi = getenv('REPLICADO_CODUNDCLG');
 
-        $vinculosAceitos = "'Aluno Convênio Interc Grad','Aluno de Cultura e Extensão','Aluno de Graduação','Aluno de Pós-Graduação','Aluno Escola de Arte Dramática','Docente','Docente Aposentado','Estagiário','Pós-doutorando','Servidor'";
-
-        $query = "SELECT DISTINCT L.codpes, L.codundclg, L.sitatl, 
-                        (SELECT TOP 1 V.tipvinext FROM LOCALIZAPESSOA V 
-                            WHERE V.codpes = L.codpes ORDER BY L.dtainivin DESC) tipvinext, 
-                        L.codema, P.codpes, P.nompesttd, P.dtanas 
-                    FROM LOCALIZAPESSOA L
-                    INNER JOIN PESSOA P ON (L.codpes = P.codpes)
-                    WHERE L.codundclg IN (:codundclg)
-                        AND L.sitatl IN ('A','P') 
-                        AND L.tipvinext IN (:vinculosAceitos)    
-                        AND MONTH(P.dtanas) = :mes";
+        $query = "SELECT LOCALIZAPESSOA.*, PESSOA.* FROM LOCALIZAPESSOA
+                        INNER JOIN PESSOA ON (LOCALIZAPESSOA.codpes = PESSOA.codpes)
+                        WHERE LOCALIZAPESSOA.codundclg = :codundclgi
+                            AND LOCALIZAPESSOA.sitatl = 'A'
+                            AND MONTH(dtanas) = :mes";
 
         $param = [
-            'codundclg' => $codundclg,
+            'codundclgi' => $codundclgi,
             'mes' => $mes,
-            'vinculosAceitos' => $vinculosAceitos
         ];
 
         // Se o dia for passado irá buscar pelos aniversariantes desse dia
@@ -39,16 +30,45 @@ class ReplicadoTemp
         }
 
         if($tipvinext != 'todos'){
-            $query .= " AND L.tipvinext LIKE :tipvinext";
+            $query .= " AND LOCALIZAPESSOA.tipvinext LIKE :tipvinext";
 
             $param['tipvinext'] = $tipvinext;
         }
-        $query .= " ORDER BY P.nompesttd";
-                
+
+        $query .= " ORDER BY LOCALIZAPESSOA.nompes";
+
         return DB::fetchAll($query, $param);
     }
 
     public static function contarAniversariantes(string $tipvinext, int $mes, int $dia = null){
-        return count(self::listarAniversariantes($tipvinext, $mes, $dia));
+        $codundclgi = getenv('REPLICADO_CODUNDCLG');
+
+        $query = "SELECT LOCALIZAPESSOA.*, PESSOA.* FROM LOCALIZAPESSOA
+                        INNER JOIN PESSOA ON (LOCALIZAPESSOA.codpes = PESSOA.codpes)
+                        WHERE LOCALIZAPESSOA.codundclg = :codundclgi
+                            AND LOCALIZAPESSOA.sitatl = 'A'
+                            AND MONTH(dtanas) = :mes";
+
+        $param = [
+            'codundclgi' => $codundclgi,
+            'mes' => $mes,
+        ];
+
+        // Se o dia for passado irá buscar pelos aniversariantes desse dia
+        if($dia != null){
+            $query .= " AND DAY(dtanas) = :dia";
+
+            $param['dia'] = $dia;
+        }
+
+        if($tipvinext != 'todos'){
+            $query .= " AND LOCALIZAPESSOA.tipvinext LIKE :tipvinext";
+
+            $param['tipvinext'] = $tipvinext;
+        }
+
+        $query .= " ORDER BY LOCALIZAPESSOA.nompes";
+
+        return count(DB::fetchAll($query, $param));
     }
 }
