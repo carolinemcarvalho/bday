@@ -30,7 +30,7 @@ class EmailController extends Controller
 
         $template->de_nome = $request->input('de_nome');
         $template->de_email = $request->input('de_email');
-        $template->para = $request->input('para');
+        $template->para = $request->user()->name;//$request->input('para');
         $template->assunto = $request->input('assunto');
         $template->corpo = $request->input('corpo');
         $cor = $request->input('cor') != null ? $request->input('cor') : '#FFFFFF';

@@ -47,9 +47,11 @@ class SendEmails extends Command
 
         foreach ($aniversariantes as $aniversariante) {
             $templateAtivo = TemplateAtivo::firstWhere('tipvinext', $aniversariante['tipvinext']);
-            
-            if($templateAtivo)
+                
+            if($templateAtivo){
+                $templateAtivo->template['para'] = $aniversariante['nompesttd'];
                 Mail::to($aniversariante['codema'])->send(new SendMailAniversariantes($templateAtivo->template));
+            }
         }
         
         return 0;
