@@ -29,7 +29,7 @@ class CreateTemplatesTable extends Migration
         });
 
         //Insere um template padrão inicial para todos os vínculos.
-        $vinculos = Pessoa::tiposVinculos(config('bday.codigoUnidade'));
+        $vinculos = Pessoa::listarTiposVinculoExtenso();
         foreach ($vinculos as $vinculo) {
             $filename = $vinculo['tipvinext'].'.jpg';
             copy(public_path('storage/imagens/bkg-anv.jpg'), public_path('storage/imagens/'.$filename));
