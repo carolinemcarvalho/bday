@@ -26,7 +26,7 @@ class TemplateController extends Controller
     {
         $this->authorize('gerente');
         
-        $vinculos = Pessoa::tiposVinculos(config('bday.codigoUnidade'));
+        $vinculos = Pessoa::listarTiposVinculoExtenso();
         
         $templates = Template::paginate(12);
 
@@ -40,7 +40,7 @@ class TemplateController extends Controller
      */
     public function create()
     {
-        $vinculos = Pessoa::tiposVinculos(config('bday.codigoUnidade'));
+        $vinculos = Pessoa::listarTiposVinculoExtenso();
 
         return view('templates.create', compact('vinculos'));
     }
@@ -96,7 +96,7 @@ class TemplateController extends Controller
     {   
         $this->authorize('gerente');
 
-        $vinculos = Pessoa::tiposVinculos(config('bday.codigoUnidade'));
+        $vinculos = Pessoa::listarTiposVinculoExtenso();
 
         return view('templates.edit', compact('template', 'vinculos'));
     }
@@ -177,7 +177,7 @@ class TemplateController extends Controller
     public function filtrarTemplates(Request $request){
         $this->authorize('gerente');
 
-        $vinculos = Pessoa::tiposVinculos(config('bday.codigoUnidade'));
+        $vinculos = Pessoa::listarTiposVinculoExtenso();
 
         $request->flash();
 

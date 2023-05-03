@@ -17,10 +17,11 @@ class AniversariantesController extends Controller
 
     public function index(Request $request){
         // TODO 02/09/2022 - ECAdev @alecosta: Veriificar a possibilidade de corrigir o método (uspdev/replicado Pessoa::tiposVinculos) para tratar mais de um código de unidade
-        
+        // FIX  03/05/2023 - ECAdev @kawanks: método (uspdev/replicado Pessoa::tiposVinculos) substituído pelo métdodo (uspdev/replicado Pessoa::listarTiposVinculoExtenso), que trata mais de um código de unidade.
+
         if(!Gate::allows('gerente')) return view('user.index');
 
-        $vinculos = Pessoa::tiposVinculos(config('bday.codigoUnidade'));
+        $vinculos = Pessoa::listarTiposVinculoExtenso();
 
         $request->flash();
 
@@ -32,7 +33,7 @@ class AniversariantesController extends Controller
 
         $aniversariantes = ReplicadoTemp::listarAniversariantes($request->input('vinculo'), $mes);
 
-        $vinculos = Pessoa::tiposVinculos(config('bday.codigoUnidade'));
+        $vinculos = Pessoa::listarTiposVinculoExtenso();
 
         $request->flash();
 
@@ -41,10 +42,10 @@ class AniversariantesController extends Controller
 
     public function listarDiaEspecifico(Request $request, $mes, $dia){
         $this->authorize('gerente');
-       
+
         $aniversariantes = ReplicadoTemp::listarAniversariantes($request->input('vinculo'), $mes, $dia);
 
-        $vinculos = Pessoa::tiposVinculos(config('bday.codigoUnidade'));
+        $vinculos = Pessoa::listarTiposVinculoExtenso();
 
         $request->flash();
 
@@ -53,17 +54,17 @@ class AniversariantesController extends Controller
 
     public function search(Request $request){
         $this->authorize('gerente');
-       
+
         $request->validate([
             'vinculo' => 'required'
         ]);
-    
+
         if($request->input('dia') != 'todos')
             return redirect()->route('mes.dia_especifico', ['mes' => $request->input('mes'), 'dia' => $request->input('dia'), 'vinculo' => $request->input('vinculo')]);
-        
+
         return redirect()->route('mes', ['mes' => $request->input('mes'), 'vinculo' => $request->input('vinculo')]);
     }
-    
+
     public function show($codpes){
         $this->authorize('gerente');
 
@@ -78,7 +79,7 @@ class AniversariantesController extends Controller
         $vinculo = Pessoa::vinculos($codpes);
 
         $email = Pessoa::email($codpes);
-        
+
         return compact('pessoa', 'vinculo', 'email', 'foto');
     }
 }
