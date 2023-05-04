@@ -5,24 +5,25 @@
 
 namespace App\Util;
 use Uspdev\Replicado\DB;
+use Uspdev\Replicado\Pessoa;
 
 class ReplicadoTemp
 {
     public static function listarAniversariantes(string $tipvinext, int $mes, int $dia = null){
-        $codundclgs = getenv('REPLICADO_CODUNDCLGS');
+        $codundclg = getenv('REPLICADO_CODUNDCLG');
 
         $query = "SELECT DISTINCT L.codpes, L.codundclg, L.sitatl,
                         (SELECT TOP 1 V.tipvinext FROM LOCALIZAPESSOA V
                             WHERE V.codpes = L.codpes ORDER BY L.dtainivin DESC) tipvinext,
                     L.codema, P.codpes, P.nompesttd, P.dtanas
-                    FROM LOCALIZAPESSOA L                    
-                    INNER JOIN PESSOA P ON (L.codpes = P.codpes)                    
-                    WHERE L.codundclg IN (SELECT * FROM STRING_SPLIT(:codundclgs,',')) -- Separa os códigos de unidade
-                        AND L.sitatl IN ('A','P')                         
+                    FROM LOCALIZAPESSOA L
+                    INNER JOIN PESSOA P ON (L.codpes = P.codpes)
+                    WHERE L.codundclg IN (:codundclg)
+                        AND L.sitatl IN ('A','P')
                         AND MONTH(P.dtanas) = :mes";
 
         $param = [
-            'codundclgs' => $codundclgs,
+            'codundclg' => $codundclg,
             'mes' => $mes,
         ];
 
@@ -38,8 +39,14 @@ class ReplicadoTemp
 
             $param['tipvinext'] = $tipvinext;
         }else{
-            $vinculos = "'Aluno Convênio Interc Grad','Aluno de Cultura e Extensão','Aluno de Graduação','Aluno de Pós-Graduação','Aluno Escola de Arte Dramática','Docente','Docente Aposentado','Estagiário','Pós-doutorando','Servidor'";
-            $vinculos = utf8_decode($vinculos); 
+            $vinculosArray = Pessoa::listarTiposVinculoExtenso();
+            $vinculos = "";
+
+            foreach ($vinculosArray as $vinculo) {
+                $vinculos .= ",'" . $vinculo['tipvinext'] . "'";
+            }
+
+            $vinculos = ltrim($vinculos, ","); //Tira a vírgula do começo da string
 
             $query .= " AND L.tipvinext IN ($vinculos)";
         }
