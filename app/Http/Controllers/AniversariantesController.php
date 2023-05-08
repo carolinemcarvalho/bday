@@ -70,7 +70,7 @@ class AniversariantesController extends Controller
 
         if(!is_numeric($codpes)) return abort(404);
 
-        $pessoa = Pessoa::dump($codpes);
+        $pessoa = Pessoa::dump($codpes,['nompesttd', 'codpes', 'dtanas']);
 
         if(!$pessoa) return abort(404);
 
