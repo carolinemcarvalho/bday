@@ -25,7 +25,9 @@ class AniversariantesController extends Controller
 
         $request->flash();
 
-        return view('aniversariantes.index', compact('vinculos'));
+        $aniversariantes = ReplicadoTemp::listarAniversariantes('todos', date('m'));
+
+        return view('aniversariantes.index', compact('vinculos', 'aniversariantes'));
     }
 
     public function listarMes(Request $request, string $mes){
