@@ -79,7 +79,20 @@ Cadastre uma nova URL no configurador de senha única utilizando o caminho https
     ```    
     php artisan migrate
     ```   
+## Enviando emails
+O comando `php artisan send:emails` envia e-mails de felicitação para todos os aniversariantes do dia, vinculando cada template de e-mail ao respectivo vínculo do aniversariante. Este comando pode ser adicionado como uma tarefa *cron job* para os e-mails de felicitação serem enviados diariamente.
+    
+### Usando a plataforma Mailtrap para testes
+Utilizando a plataforma [Mailtrap](https://mailtrap.io/) é possível capturar os e-mails enviados sem estes chegarem à caixa de entrada dos destinatários, possibilitando assim testar e analisar o envio de e-mails antes de se colocar em produção.
 
+__Como Utilizar__
+    
+Após criar e entrar com uma conta é possível gerar as credenciais para envio de e-mail para o sistema utilizado, no caso do Laravel as credenciais seriam semelhantes à figura a seguir:
+
+![image](https://user-images.githubusercontent.com/47902146/206538191-1b75750d-819b-4bc6-a8cf-efd7b8bf993b.png)
+
+Assim, basta substituir tais credenciais no `.env` do projeto e enviar os e-mails normalmente que estes serão capturados na caixa de entrada do Mailtrap sem serem enviados aos seus destinatários.
+    
 ## Problemas e soluções
 
 * Nada até o momento
