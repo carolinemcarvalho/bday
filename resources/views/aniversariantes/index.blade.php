@@ -45,7 +45,7 @@
     </form>
 </div>
 <br>
-@include('partials.aniversariantes-list', ['aniversariantes' => []])
+@include('partials.aniversariantes-list', ['aniversariantes'])
 @endcan
 @endsection
 
