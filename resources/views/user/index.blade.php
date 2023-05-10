@@ -4,6 +4,8 @@
 
 @include('partials.messages')
 
-<a href="{{route('opcoes-email')}}" class="btn btn-primary">Opções de envio de e-mails</a>
+<p>
+    Caso deseje modificar sua opção de recebimento de e-mail, <a href="{{route('opcoes-email')}}">clique aqui.</a>
+</p>
 
 @endsection

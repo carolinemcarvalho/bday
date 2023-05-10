@@ -101,6 +101,7 @@ class AniversariantesController extends Controller
 
     public function opcoesEmail()
     {
+        $this->authorize('user');
         return view('user.opcoes');
     }
 }
