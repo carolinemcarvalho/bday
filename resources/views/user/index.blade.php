@@ -1,5 +1,9 @@
 @extends('layouts.app')
 
 @section('content')
-    Página de usuário com permissão de <i>user</i>.
+
+@include('partials.messages')
+
+<a href="{{route('opcoes-email')}}" class="btn btn-primary">Opções de envio de e-mails</a>
+
 @endsection

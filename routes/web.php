@@ -21,15 +21,19 @@ use App\Models\Template;
 Route::get('/', [IndexController::class, 'index']);
 
 Route::controller(AniversariantesController::class)->group(function () {
-   
+
     Route::prefix('bday')->group(function(){
-        Route::get('/', 'index')->name('index'); 
-    
+        Route::get('/', 'index')->name('index');
+
         Route::get('/mes/{mes}', 'listarMes')->name('mes');
-        
+
         Route::get('/mes/{mes}/dia/{dia}', 'listarDiaEspecifico')->name('mes.dia_especifico');
 
         Route::get('/search', 'search')->name('search');
+
+        Route::post('/receber-email', 'receberEmail')->name('receber-email');
+
+        Route::get('/opcoes-email', 'opcoesEmail')->name('opcoes-email');
     });
 });
 
