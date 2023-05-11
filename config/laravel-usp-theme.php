@@ -1,10 +1,4 @@
 <?php
-$opcoes = [
-    [
-        'text' => 'Recebimento de e-mail',
-        'url' => '/bday/opcoes-email',
-    ]
-];
 
 $menu = [
     // [
@@ -18,8 +12,8 @@ $menu = [
     //     'can' => 'gerente'
     // ],
     [
-        'text' => 'Opções',
-        'submenu' => $opcoes,
+        'text' => 'Recebimento de e-mail',
+        'url' => '/bday/opcoes-email',
         'can' => 'user'
     ]
 ];

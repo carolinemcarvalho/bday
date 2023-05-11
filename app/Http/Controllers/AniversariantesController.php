@@ -87,16 +87,18 @@ class AniversariantesController extends Controller
 
     public function receberEmail(Request $request){
         $this->authorize('user');
-        $user = $request->user();
 
-        $user->receber_emails = (int) $request->input('receber-email');
+        $user = $request->user();
+        $receber_email = empty($request->input('receber-email')) ? 1 : 0;
+
+        $user->receber_emails = $receber_email;
         $user->save();
 
         if($user->receber_emails)
             session()->flash('success', 'Você receberá e-mails de aniversário!');
         else
             session()->flash('success', 'Você não receberá e-mails de aniversário!');
-        return redirect()->route('index');
+        return redirect()->route('opcoes-email');
     }
 
     public function opcoesEmail()
