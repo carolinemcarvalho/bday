@@ -1,5 +1,11 @@
 @extends('layouts.app')
 
 @section('content')
-    Página de usuário com permissão de <i>user</i>.
+
+@include('partials.messages')
+
+<p>
+    Caso deseje modificar sua opção de recebimento de e-mail, <a href="{{route('opcoes-email')}}">clique aqui.</a>
+</p>
+
 @endsection

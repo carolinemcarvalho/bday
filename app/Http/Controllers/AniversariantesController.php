@@ -84,4 +84,24 @@ class AniversariantesController extends Controller
 
         return compact('pessoa', 'vinculo', 'email', 'foto');
     }
+
+    public function receberEmail(Request $request){
+        $this->authorize('user');
+        $user = $request->user();
+
+        $user->receber_emails = (int) $request->input('receber-email');
+        $user->save();
+
+        if($user->receber_emails)
+            session()->flash('success', 'Você receberá e-mails de aniversário!');
+        else
+            session()->flash('success', 'Você não receberá e-mails de aniversário!');
+        return redirect()->route('index');
+    }
+
+    public function opcoesEmail()
+    {
+        $this->authorize('user');
+        return view('user.opcoes');
+    }
 }

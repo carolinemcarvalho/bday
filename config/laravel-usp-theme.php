@@ -1,4 +1,10 @@
 <?php
+$opcoes = [
+    [
+        'text' => 'Recebimento de e-mail',
+        'url' => '/bday/opcoes-email',
+    ]
+];
 
 $menu = [
     // [
@@ -11,6 +17,11 @@ $menu = [
     //     'url' => '/cancelados',
     //     'can' => 'gerente'
     // ],
+    [
+        'text' => 'Opções',
+        'submenu' => $opcoes,
+        'can' => 'user'
+    ]
 ];
 
 $right_menu = [

@@ -23,6 +23,8 @@
                 </td>
             </tr>
         </table>
+        <br><br><br>
+        <small>Caso deseje não receber mais este tipo de e-mail <a href="{{route('opcoes-email')}}"> clique aqui.</a></small>
     </center>
 </body>
 </html>
