@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Models\TemplateAtivo;
+use App\Models\User;
 use App\Util\ReplicadoTemp;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Mail;
@@ -46,14 +47,18 @@ class SendEmails extends Command
         $aniversariantes = ReplicadoTemp::listarAniversariantes('todos', date('m'), date('d'));
 
         foreach ($aniversariantes as $aniversariante) {
+            $user = User::firstWhere('codpes', $aniversariante['codpes']);
+
+            if(!is_null($user) && !$user->receber_emails) continue;
+
             $templateAtivo = TemplateAtivo::firstWhere('tipvinext', $aniversariante['tipvinext']);
-                
+
             if($templateAtivo){
                 $templateAtivo->template['para'] = $aniversariante['nompesttd'];
                 Mail::to($aniversariante['codema'])->send(new SendMailAniversariantes($templateAtivo->template));
             }
         }
-        
+
         return 0;
     }
 }
