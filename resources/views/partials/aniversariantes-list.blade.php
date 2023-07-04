@@ -1,6 +1,6 @@
 <h3>Aniversariantes do Mês</h3>
 
-<table class="table table-striped table-hover table-bordered datatable responsive">
+<table data-order='[4,"asc"]' class="table table-striped table-hover table-bordered datatable responsive">
     <thead>
         <tr>
             <th>Nome</th>
