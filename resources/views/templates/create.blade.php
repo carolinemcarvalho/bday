@@ -6,10 +6,10 @@
 
 @section('content')
 
-@include('partials.messages')
+    @include('partials.messages')
 
-<a class="btn btn-light" href="{{route('templates.index')}}">Voltar</a>
-    <form class="mx-auto w-25 shadow rounded p-4" method="POST" action="{{route('templates.store')}}" enctype="multipart/form-data" id="template-form"> 
+    <a class="btn btn-light" href="{{route('templates.index')}}">Voltar</a>
+    <form class="shadow rounded p-4 container" method="POST" action="{{route('templates.store')}}" enctype="multipart/form-data" id="template-form"> 
         @csrf
         <div class="form-group">
           <label for="de_nome">Nome do Remetente</label>

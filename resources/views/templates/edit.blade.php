@@ -7,9 +7,9 @@
 @include('partials.messages')
 
 <div class="d-flex justify-content-between container-fluid align-items-center">
-    <button class="btn btn-light border" onclick="history.back()">Voltar</button>
+    <a class="btn btn-light border" href="{{route('templates.index')}}">Voltar</a>
     @if ($template->ativo)
-        <div class="alert alert-danger mb-0">Este template está ativo.</div>
+        <div class="alert alert-danger">Este template está ativo.</div>
     @else
         <button class="btn btn-danger" data-toggle="modal" data-target="#excluir">Excluir template</button>
     @endif
@@ -38,7 +38,7 @@
     </div>
   </div>
 
-<form class="mx-auto w-25 shadow rounded p-4" method="POST" action="{{route('templates.update', [$template->id])}}" enctype="multipart/form-data" id="template-form"> 
+<form class="shadow rounded p-4 container" method="POST" action="{{route('templates.update', [$template->id])}}" enctype="multipart/form-data" id="template-form"> 
     @csrf
     @method('PUT')
     <div class="form-group">
@@ -64,7 +64,9 @@
     </div>
     <div class="form-group">
         <label for="fundo">Imagem de Fundo</label>
-        <img  src="{{asset('storage/imagens/'.$template->fundo)}}" alt="Imagem de fundo" class="img-thumbnail mb-2" id="imagem-atual">
+        <div class="d-flex justify-content-center">
+            <img  src="{{asset('storage/imagens/'.$template->fundo)}}" alt="Imagem de fundo" class="img-thumbnail mb-2" id="imagem-atual">
+        </div>
         <input type="file" accept="image/*" class="form-control-file" id="fundo" name="fundo">
     </div>
     <div class="form-group">

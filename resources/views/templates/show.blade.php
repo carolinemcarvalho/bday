@@ -5,9 +5,9 @@
 @section('content')
     @include('partials.messages')
     <div class="d-flex justify-content-between container-fluid align-items-center">
-        <button class="btn btn-primary" onclick="history.back()">Voltar</button>
+        <a class="btn btn-primary" href="{{route('templates.index')}}">Voltar</a>
         @if ($template->ativo)
-        <div class="alert-success alert mb-0">Template Ativo</div>
+        <div class="alert-success alert">Template Ativo</div>
         @else
         <form action="{{route('template.ativar', $template)}}" method="post">
             @csrf
@@ -15,7 +15,17 @@
         </form>
         @endif
     </div>
-    <div class="container d-flex justify-content-center">
+    <div id="template-email" class="container border">
         @include('emails.index')
     </div>
+@endsection
+
+@section('styles')
+   @parent
+   <style>
+        #template-email .td-image{
+            width: 800px !important;
+            height: 950px !important;
+        }
+    </style> 
 @endsection
