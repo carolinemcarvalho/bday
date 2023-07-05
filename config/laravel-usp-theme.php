@@ -15,6 +15,11 @@ $menu = [
         'text' => 'Recebimento de e-mail',
         'url' => '/bday/opcoes-email',
         'can' => 'user'
+    ],
+    [
+        'text' => 'Não incluídos',
+        'url' => 'bday/nao-incluidos',
+        'can' => 'gerente'
     ]
 ];
 

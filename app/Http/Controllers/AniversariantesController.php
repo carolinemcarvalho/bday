@@ -7,6 +7,7 @@ use App\Util\ReplicadoTemp;
 use Uspdev\Replicado\Pessoa;
 use Illuminate\Support\Facades\Gate;
 use Uspdev\Wsfoto;
+use App\Models\User;
 
 class AniversariantesController extends Controller
 {
@@ -105,5 +106,19 @@ class AniversariantesController extends Controller
     {
         $this->authorize('user');
         return view('user.opcoes');
+    }
+
+    public function naoIncluidos(){
+        $users_nao_incluidos = User::where('receber_emails', 0)->get();
+        $nao_incluidos = array();
+
+        foreach ($users_nao_incluidos as $user_nao_incluido) {
+            $user = Pessoa::dump($user_nao_incluido->codpes,['nompesttd', 'codpes', 'dtanas']);
+            $user['tipvinext'] = Pessoa::listarVinculosAtivos($user['codpes'])[0]['tipvinext'];
+            $user['codema'] = Pessoa::email($user['codpes']);
+            array_push($nao_incluidos, $user);
+        }
+
+        return view('aniversariantes.nao_incluidos', compact('nao_incluidos'));
     }
 }

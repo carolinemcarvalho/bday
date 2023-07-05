@@ -1,4 +1,6 @@
-<h3>Aniversariantes do Mês</h3>
+@hasSection ('title')
+    <h3>@yield('title')</h3>
+@endif
 
 <table data-order='[4,"asc"]' class="table table-striped table-hover table-bordered datatable responsive">
     <thead>
