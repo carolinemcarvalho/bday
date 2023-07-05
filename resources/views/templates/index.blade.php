@@ -22,7 +22,7 @@
     @if (count($templates) == 0)
         <div class="alert alert-info mt-2 d-inline-block">Não há templates cadastrados.</div>
     @endif
-    <section class="d-flex flex-wrap mx-auto" style="width: 200vh">
+    <section class="d-flex flex-wrap mx-auto">
         @foreach ($templates as $template)
             <article class="mx-1 mb-2">
                 <div class="card" style="width: 18rem; height: 32rem">

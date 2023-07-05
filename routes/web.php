@@ -34,6 +34,8 @@ Route::controller(AniversariantesController::class)->group(function () {
         Route::post('/receber-email', 'receberEmail')->name('receber-email');
 
         Route::get('/opcoes-email', 'opcoesEmail')->name('opcoes-email');
+        
+        Route::get('/nao-incluidos', 'naoIncluidos')->name('nao-incluidos');
     });
 });
 

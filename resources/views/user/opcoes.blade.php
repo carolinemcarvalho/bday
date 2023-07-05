@@ -23,4 +23,7 @@
         </div>
     </form>
 </div>
+<div>
+    <a href="{{route('index')}}">Página Inicial</a>
+</div>
 @endsection
