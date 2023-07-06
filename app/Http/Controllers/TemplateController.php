@@ -40,6 +40,8 @@ class TemplateController extends Controller
      */
     public function create()
     {
+        $this->authorize('gerente');
+
         $vinculos = Pessoa::listarTiposVinculoExtenso();
 
         return view('templates.create', compact('vinculos'));

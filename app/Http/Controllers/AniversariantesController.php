@@ -20,7 +20,7 @@ class AniversariantesController extends Controller
         // TODO 02/09/2022 - ECAdev @alecosta: Veriificar a possibilidade de corrigir o método (uspdev/replicado Pessoa::tiposVinculos) para tratar mais de um código de unidade
         // FIX  03/05/2023 - ECAdev @kawanks: método (uspdev/replicado Pessoa::tiposVinculos) substituído pelo métdodo (uspdev/replicado Pessoa::listarTiposVinculoExtenso), que trata mais de um código de unidade.
 
-        if(!Gate::allows('gerente')) return view('user.index');
+        if(!Gate::allows('poweruser')) return view('user.index');
 
         $vinculos = Pessoa::listarTiposVinculoExtenso();
 
@@ -32,7 +32,7 @@ class AniversariantesController extends Controller
     }
 
     public function listarMes(Request $request, string $mes){
-        $this->authorize('gerente');
+        $this->authorize('poweruser');
 
         $aniversariantes = ReplicadoTemp::listarAniversariantes($request->input('vinculo'), $mes);
 
@@ -44,7 +44,7 @@ class AniversariantesController extends Controller
     }
 
     public function listarDiaEspecifico(Request $request, $mes, $dia){
-        $this->authorize('gerente');
+        $this->authorize('poweruser');
 
         $aniversariantes = ReplicadoTemp::listarAniversariantes($request->input('vinculo'), $mes, $dia);
 
@@ -56,7 +56,7 @@ class AniversariantesController extends Controller
     }
 
     public function search(Request $request){
-        $this->authorize('gerente');
+        $this->authorize('poweruser');
 
         $request->validate([
             'vinculo' => 'required'
@@ -69,7 +69,7 @@ class AniversariantesController extends Controller
     }
 
     public function show($codpes){
-        $this->authorize('gerente');
+        $this->authorize('poweruser');
 
         if(!is_numeric($codpes)) return abort(404);
 
@@ -109,6 +109,8 @@ class AniversariantesController extends Controller
     }
 
     public function naoIncluidos(){
+        $this->authorize('gerente');
+
         $users_nao_incluidos = User::where('receber_emails', 0)->get();
         $nao_incluidos = array();
 
