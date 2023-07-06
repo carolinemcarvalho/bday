@@ -6,17 +6,31 @@ Criada a partir do uspdev/starter.
 
 ## Funcionalidades
 
-* Dipara e-mail
+* Dispara e-mail
+* Cria templates de e-mail padrão para cada vínculo
 * Personaliza e-mail por vínculo
 * Permite não receber mais e-mail
 * Lista aniversariantes
+* Lista quem não receberá e-mail
 * Exibe foto do aniversariante
-* Cria templates de e-mail padrão para cada vínculo
+* Exibe informações básicas do aniversariante
 * Envia e-mail teste
+
+## Hierarquia de Permissões da Aplicação
+
+1) **User:** Pode entrar no sistema e marcar/desmarcar a opção de receber e-mails.
+
+2) **PowerUser:** Pode ver as listas de aniversariantes do dia e do mês.
+
+3) **Gerente:** Pode gerenciar os *templates*.
+
+4) **Admin:** Pode gerenciar os usuários.
+
+Todas as permissões são recursivas, ou seja, cada nível de permissão possui, além dos próprios, todos os privilégios dos níveis mais baixos/anteriores.
 
 ## Requisitos
 
-* PHP >= 7.3 (verificar)
+* PHP >= 8.0
 * Apache ou Nginx
 * Banco de dados (qualquer um suportado pelo Laravel)
 * Git
@@ -75,10 +89,9 @@ AssignUserId nome_do_usuario nome_do_grupo
 Cadastre uma nova URL no configurador de senha única utilizando o caminho https://seu_app/callback. Guarde o callback_id para colocar no arquivo .env.
 
 ### Banco de dados
-
-    ```    
-    php artisan migrate
-    ```   
+```    
+php artisan migrate
+```   
 ## Enviando emails
 O comando `php artisan send:emails` envia e-mails de felicitação para todos os aniversariantes do dia, vinculando cada template de e-mail ao respectivo vínculo do aniversariante. Este comando pode ser adicionado como uma tarefa *cron job* para os e-mails de felicitação serem enviados diariamente.
     
@@ -95,7 +108,7 @@ Assim, basta substituir tais credenciais no `.env` do projeto e enviar os e-mail
     
 ## Problemas e soluções
 
-* Nada até o momento
+* __Problema:__ Foi feito uma tentativa de passar o sistema para Laravel 10, todavia houve incompatibilidade com a dependência *illuminate/collections*, requerido pela biblioteca uspdev/replicado. 
 
 ## Histórico
 
@@ -103,6 +116,10 @@ Assim, basta substituir tais credenciais no `.env` do projeto e enviar os e-mail
 * 25/10/2022 - Personalizando e-mail 
 * 07/11/2022 - Enviando e-mail de teste
 * 17/11/2022 - Permitindo selecionar templates ativos
+* 10/05/2023 - Adicinando opção de não receber e-mails
+* 03/07/2023 - *Upgrade* Laravel 9
+* 05/07/2023 - Listando não incluídos no envio de e-mails
+* 06/07/2023 - Configurando permissões
 
 ## A fazer
 
