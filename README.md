@@ -124,7 +124,6 @@ Assim, basta substituir tais credenciais no `.env` do projeto e enviar os e-mail
 ## A fazer
 
 * uspdev/replicado - Passar os métodos da classe app/Util/ReplicadoTemp
-* uspdev/starter - Variável REPLICADO_USAR_CACHE=0
 * uspdev/starter - Require uspdev/wsfoto
 * uspdev/starter - Adicionar no readme Contribuindo com o projeto
 
