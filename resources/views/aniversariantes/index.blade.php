@@ -5,7 +5,7 @@
 @endsection
 
 @section('content')
-@can('gerente')
+@can('poweruser')
 
 @include('partials.messages')
 

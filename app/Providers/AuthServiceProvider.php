@@ -34,6 +34,8 @@ class AuthServiceProvider extends ServiceProvider
          * @return int
          */
         Gate::define('poweruser', function(User $user) : int {
+            if(Gate::allows('admin') || Gate::allows('gerente')) return 1;
+
             return str_contains(config('bday.powerUsers'), $user->codpes);
         });
     }
