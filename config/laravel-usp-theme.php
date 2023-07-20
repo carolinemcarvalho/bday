@@ -17,7 +17,7 @@ $menu = [
         'can' => 'user'
     ],
     [
-        'text' => 'Não incluídos',
+        'text' => 'Não querem receber e-mails',
         'url' => 'bday/nao-incluidos',
         'can' => 'gerente'
     ]
