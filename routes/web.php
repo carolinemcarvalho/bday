@@ -39,7 +39,11 @@ Route::prefix('bday')->group(function(){
         Route::get('/nao-incluidos', 'naoIncluidos')->name('nao-incluidos');
     });
 
-    Route::get('/vinculos-ativos', [VinculosController::class, 'index']);
+    Route::controller(VinculosController::class)->group(function(){
+        Route::get('/vinculos-ativos', 'index')->name('vinculos.index');
+
+        Route::post('/salvar-vinculos', 'salvarVinculos')->name('vinculos.salvar');
+    });
 });
 
 Route::match(['post', 'put'],'/email/{template?}', [EmailController::class, 'enviarEmailTeste'])->name('email.send-test');

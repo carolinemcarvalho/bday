@@ -14,4 +14,19 @@ class VinculosController extends Controller
 
         return view('vinculos.index', compact('vinculos'));       
     }
+
+    public function salvarVinculos(Request $request){
+        $this->authorize('gerente');
+
+        $vinculos = Vinculo::all();
+
+        foreach ($vinculos as $vinculo) {
+            $tipvinext = str_replace(" ", "", $vinculo['tipvinext']);
+            $vinculo->ativo = empty($request->input($tipvinext)) ? 0 : 1;
+            $vinculo->save();
+        }
+
+        session()->flash('success', 'Vínculos que receberão e-mails salvos!');
+        return redirect()->route('vinculos.index');
+    }
 }
