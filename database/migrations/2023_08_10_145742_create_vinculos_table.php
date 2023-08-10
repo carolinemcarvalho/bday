@@ -3,6 +3,8 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
+use Uspdev\Replicado\Pessoa;
+use App\Models\Vinculo;
 
 return new class extends Migration
 {
@@ -16,9 +18,17 @@ return new class extends Migration
         Schema::create('vinculos', function (Blueprint $table) {
             $table->id();
             $table->string('tipvinext', 100);
-            $tables->tyneInteger('ativo')->default(1);
+            $table->tinyInteger('ativo')->default(1);
             $table->timestamps();
         });
+
+        $vinculosReplicado = Pessoa::listarTiposVinculoExtenso();
+
+        foreach ($vinculosReplicado as $vinculoReplicado) {
+            $vinculo = new Vinculo();
+            $vinculo->tipvinext = $vinculoReplicado['tipvinext'];
+            $vinculo->save();
+        }
     }
 
     /**
