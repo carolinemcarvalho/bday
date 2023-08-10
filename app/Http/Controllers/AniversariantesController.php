@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Util\ReplicadoTemp;
-use Uspdev\Replicado\Pessoa;
+use App\Models\Vinculo;
 use Illuminate\Support\Facades\Gate;
 use Uspdev\Wsfoto;
 use App\Models\User;
@@ -22,7 +22,7 @@ class AniversariantesController extends Controller
 
         if(!Gate::allows('poweruser')) return view('user.index');
 
-        $vinculos = Pessoa::listarTiposVinculoExtenso();
+        $vinculos = Vinculo::all();
 
         $request->flash();
 
@@ -36,7 +36,7 @@ class AniversariantesController extends Controller
 
         $aniversariantes = ReplicadoTemp::listarAniversariantes($request->input('vinculo'), $mes);
 
-        $vinculos = Pessoa::listarTiposVinculoExtenso();
+        $vinculos = Vinculo::all();
 
         $request->flash();
 
@@ -48,7 +48,7 @@ class AniversariantesController extends Controller
 
         $aniversariantes = ReplicadoTemp::listarAniversariantes($request->input('vinculo'), $mes, $dia);
 
-        $vinculos = Pessoa::listarTiposVinculoExtenso();
+        $vinculos = Vinculo::all();
 
         $request->flash();
 

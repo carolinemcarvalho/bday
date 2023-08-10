@@ -8,7 +8,7 @@ use App\Models\Template;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
-use Uspdev\Replicado\Pessoa;
+use App\Models\Vinculo;
 
 class TemplateController extends Controller
 {
@@ -26,7 +26,7 @@ class TemplateController extends Controller
     {
         $this->authorize('gerente');
         
-        $vinculos = Pessoa::listarTiposVinculoExtenso();
+        $vinculos = Vinculo::all();
         
         $templates = Template::paginate(12);
 
@@ -42,7 +42,7 @@ class TemplateController extends Controller
     {
         $this->authorize('gerente');
 
-        $vinculos = Pessoa::listarTiposVinculoExtenso();
+        $vinculos = Vinculo::all();
 
         return view('templates.create', compact('vinculos'));
     }
@@ -98,7 +98,7 @@ class TemplateController extends Controller
     {   
         $this->authorize('gerente');
 
-        $vinculos = Pessoa::listarTiposVinculoExtenso();
+        $vinculos = Vinculo::all();
 
         return view('templates.edit', compact('template', 'vinculos'));
     }
@@ -179,7 +179,7 @@ class TemplateController extends Controller
     public function filtrarTemplates(Request $request){
         $this->authorize('gerente');
 
-        $vinculos = Pessoa::listarTiposVinculoExtenso();
+        $vinculos = Vinculo::all();
 
         $request->flash();
 

@@ -9,7 +9,6 @@ use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\SendMailAniversariantes;
 use PhpParser\Node\Expr\Print_;
-use Uspdev\Replicado\Pessoa;
 
 class SendEmails extends Command
 {
