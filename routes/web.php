@@ -5,6 +5,7 @@ use App\Http\Controllers\AniversariantesController;
 use App\Http\Controllers\EmailController;
 use App\Http\Controllers\IndexController;
 use App\Http\Controllers\TemplateController;
+use App\Http\Controllers\VinculosController;
 use App\Models\Template;
 
 /*
@@ -20,9 +21,9 @@ use App\Models\Template;
 
 Route::get('/', [IndexController::class, 'index']);
 
-Route::controller(AniversariantesController::class)->group(function () {
-
-    Route::prefix('bday')->group(function(){
+Route::prefix('bday')->group(function(){
+    
+    Route::controller(AniversariantesController::class)->group(function () {
         Route::get('/', 'index')->name('index');
 
         Route::get('/mes/{mes}', 'listarMes')->name('mes');
@@ -37,6 +38,8 @@ Route::controller(AniversariantesController::class)->group(function () {
         
         Route::get('/nao-incluidos', 'naoIncluidos')->name('nao-incluidos');
     });
+
+    Route::get('/vinculos-ativos', [VinculosController::class, 'index']);
 });
 
 Route::match(['post', 'put'],'/email/{template?}', [EmailController::class, 'enviarEmailTeste'])->name('email.send-test');

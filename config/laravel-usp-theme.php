@@ -20,6 +20,11 @@ $menu = [
         'text' => 'Não querem receber e-mails',
         'url' => 'bday/nao-incluidos',
         'can' => 'gerente'
+    ],
+    [
+        'text' => 'Vínculos ativos',
+        'url' => '/bday/vinculos-ativos',
+        'can' => 'gerente'
     ]
 ];
 
