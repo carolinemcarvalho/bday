@@ -8,7 +8,7 @@ use App\Util\ReplicadoTemp;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\SendMailAniversariantes;
-use PhpParser\Node\Expr\Print_;
+use App\Models\Vinculo;
 
 class SendEmails extends Command
 {
@@ -52,7 +52,11 @@ class SendEmails extends Command
 
             $templateAtivo = TemplateAtivo::firstWhere('tipvinext', $aniversariante['tipvinext']);
 
-            if($templateAtivo){
+            $vinculoAniversariante = ReplicadoTemp::obterPrioridadeVinculos($aniversariante['codpes']);
+
+            $vinculo = Vinculo::firstWhere('tipvinext', $vinculoAniversariante);
+
+            if($templateAtivo && $vinculo['ativo']){
                 $templateAtivo->template['para'] = $aniversariante['nompesttd'];
                 Mail::to($aniversariante['codema'])->send(new SendMailAniversariantes($templateAtivo->template));
             }
