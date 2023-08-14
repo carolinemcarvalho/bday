@@ -7,6 +7,7 @@ use App\Util\ReplicadoTemp;
 use App\Models\Vinculo;
 use Illuminate\Support\Facades\Gate;
 use Uspdev\Wsfoto;
+use Uspdev\Replicado\Pessoa;
 use App\Models\User;
 
 class AniversariantesController extends Controller
