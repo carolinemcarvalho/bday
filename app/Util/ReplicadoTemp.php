@@ -58,4 +58,25 @@ class ReplicadoTemp
     public static function contarAniversariantes(string $tipvinext, int $mes, int $dia = null){
         return count(self::listarAniversariantes($tipvinext, $mes, $dia));
     }
+
+    public static function obterPrioridadeVinculos(int $codpes){
+        $prioridades = explode(',', getenv('PRIORIDADE'));
+
+        $query = "SELECT tipvinext FROM LOCALIZAPESSOA 
+            WHERE codpes = :codpes";
+
+        $param = [
+            'codpes' => $codpes
+        ];
+
+        $result = DB::fetchAll($query, $param) ;
+
+        $vinculos = array_map(fn($value) => $value['tipvinext'], $result);
+
+        foreach ($prioridades as $prioridade) {
+           if(in_array($prioridade, $vinculos)) return $prioridade;
+        }
+
+        return null;
+    }
 }
