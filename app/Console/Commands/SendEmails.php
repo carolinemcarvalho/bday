@@ -44,6 +44,9 @@ class SendEmails extends Command
     public function handle()
     {
         $aniversariantes = ReplicadoTemp::listarAniversariantes('todos', date('m'), date('d'));
+	    
+	// Comentei um teste forçado, por ex.: dia 19 de outubro 
+	// $aniversariantes = ReplicadoTemp::listarAniversariantes('todos', 10, 19);
 
         foreach ($aniversariantes as $aniversariante) {
             $user = User::firstWhere('codpes', $aniversariante['codpes']);
