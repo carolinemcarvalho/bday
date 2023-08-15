@@ -12,7 +12,8 @@
         <div class="card-header">
             <h4>Vínculos Ativos</h4>
         </div>
-        <div class="card-body d-grid justify-content-between">
+	<div class="card-body d-grid justify-content-between">
+	    <p>Marque somente os vinculos que devem receber e-mails:</p>	
             @foreach ($vinculos as $vinculo)
                 <div class="form-check form-check">
                    <input type="checkbox" class="form-check-input" name="{{str_replace(" ", "", $vinculo['tipvinext'])}}" id="{{$vinculo['tipvinext']}}" {{$vinculo->ativo ? 'checked' : ""}}>
