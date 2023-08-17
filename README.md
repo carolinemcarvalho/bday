@@ -47,7 +47,7 @@ Todas as permissões são recursivas, ou seja, cada nível de permissão possui,
 
 Configure o `.env` conforme a necessidade e a pasta *storage* para ter permissão de escrita. 
 
-**Observação:** Este sistema possui a biblioteca [laravel-tools](https://github.com/uspdev/laravel-tools) como depência, que pede como requisito `php^7.3`, por isso para instalar o sistema é preciso rodar o `composer install` com o parâmetro `--ignore-platform-req=php` para ignorar tal requisito da biblioteca.
+**Observação:** Este sistema possui a biblioteca [laravel-tools](https://github.com/uspdev/laravel-tools) como depência, que pede como requisito `php^7.3`, por isso para instalar o sistema é preciso rodar o comando `composer install` com o parâmetro `--ignore-platform-req=php` para ignorar tal requisito da biblioteca.
 
 ## Atualização
 
