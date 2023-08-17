@@ -58,7 +58,7 @@ Para receber as últimas atualizações do sistema rode:
 ## Instalação
 
     git clone git@github.com:ecausp/bday.git
-    composer install
+    composer install --ignore-plataform-req=php
     cp .env.example .env
     php artisan key:generate
     php artisan migrate
