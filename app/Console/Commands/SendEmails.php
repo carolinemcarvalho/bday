@@ -53,9 +53,9 @@ class SendEmails extends Command
 
             if(!is_null($user) && !$user->receber_emails) continue;
 
-            $templateAtivo = TemplateAtivo::firstWhere('tipvinext', $aniversariante['tipvinext']);
-
             $vinculoAniversariante = ReplicadoTemp::obterPrioridadeVinculos($aniversariante['codpes']);
+
+            $templateAtivo = TemplateAtivo::firstWhere('tipvinext', $vinculoAniversariante);
 
             $vinculo = Vinculo::firstWhere('tipvinext', $vinculoAniversariante);
 

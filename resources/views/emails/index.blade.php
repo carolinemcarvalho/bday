@@ -19,7 +19,7 @@
         <table>
             <tr>
                 <td class="td-image" background="{{$imageUrl}}" style="color: {{$template->cor}}; width:600px; max-width:100%; height: 100vw;  padding: 20px; font-size: 3vw; background-color: rgb(0, 90, 155); background-size: 100% 100%; background-image: url('{{$imageUrl}}');">
-                    <h4>{{$template->para}}</h4>
+                    <h4>{{$template->para}}</h4><br>
                     <p style="margin-bottom: 30%">
                         {!!nl2br($template->corpo)!!}
                     </p>
