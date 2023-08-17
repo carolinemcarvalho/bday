@@ -37,6 +37,18 @@ Todas as permissões são recursivas, ou seja, cada nível de permissão possui,
 * Composer
 * Credenciais para senha única, replicado, wsfoto
 
+## Instalação
+
+    git clone git@github.com:ecausp/bday.git
+    composer install --ignore-platform-req=php
+    cp .env.example .env
+    php artisan key:generate
+    php artisan migrate
+
+Configure o `.env` conforme a necessidade e a pasta *storage* para ter permissão de escrita. 
+
+**Observação:** Este sistema possui a biblioteca [laravel-tools](https://github.com/uspdev/laravel-tools) como depência, que pede como requisito `php^7.3`, por isso para instalar o sistema é preciso rodar o `composer install` com o parâmetro `--ignore-platform-req=php` para ignorar tal requisito da biblioteca.
+
 ## Atualização
 
 Caso você já tenha instalado o sistema e aplique uma nova atualização, sempre deve executar:
@@ -54,16 +66,6 @@ Para receber as últimas atualizações do sistema rode:
     git pull
     composer install --no-dev
     php artisan migrate
-
-## Instalação
-
-    git clone git@github.com:ecausp/bday.git
-    composer install --ignore-plataform-req=php
-    cp .env.example .env
-    php artisan key:generate
-    php artisan migrate
-
-Configure o .env conforme a necessidade
 
 ### Email
 
@@ -120,12 +122,14 @@ Assim, basta substituir tais credenciais no `.env` do projeto e enviar os e-mail
 * 03/07/2023 - *Upgrade* Laravel 9
 * 05/07/2023 - Listando não incluídos no envio de e-mails
 * 06/07/2023 - Configurando permissões
+* 17/08/2023 - Adicionando prioridades de vínculo para envio de e-mail
 
 ## A fazer
 
 * uspdev/replicado - Passar os métodos da classe app/Util/ReplicadoTemp
 * uspdev/starter - Require uspdev/wsfoto
 * uspdev/starter - Adicionar no readme Contribuindo com o projeto
+* uspdev/laravel-tools - Realizar testes para verificar a compatibilidade com php >= 8
 
 ## Contribuindo com o projeto
 
