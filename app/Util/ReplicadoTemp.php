@@ -12,9 +12,9 @@ class ReplicadoTemp
     public static function listarAniversariantes(string $tipvinext, int $mes, int $dia = null){
         $codundclg = getenv('REPLICADO_CODUNDCLG');
 
-        $query = "SELECT DISTINCT L.codpes, L.codundclg, L.sitatl,
+        $query = "SELECT DISTINCT L.codpes,
                         (SELECT TOP 1 V.tipvinext FROM LOCALIZAPESSOA V
-                            WHERE V.codpes = L.codpes ORDER BY L.dtainivin DESC) tipvinext,
+                            WHERE V.codpes = L.codpes ORDER BY V.dtainivin) tipvinext,
                     L.codema, P.codpes, P.nompesttd, P.dtanas
                     FROM LOCALIZAPESSOA L
                     INNER JOIN PESSOA P ON (L.codpes = P.codpes)
