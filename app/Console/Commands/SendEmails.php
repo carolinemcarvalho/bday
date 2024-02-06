@@ -61,7 +61,11 @@ class SendEmails extends Command
 
             if($templateAtivo && $vinculo['ativo']){
                 $templateAtivo->template['para'] = $aniversariante['nompesttd'];
-                Mail::to($aniversariante['codema'])->send(new SendMailAniversariantes($templateAtivo->template));
+                try {
+                    Mail::to($aniversariante['codema'])->send(new SendMailAniversariantes($templateAtivo->template));
+                } catch (\Throwable $th) {
+                    print_r("Não foi possível enviar o e-mail para {$aniversariante['nompesttd']}. Erro: {$th->getMessage()}\n");
+                }
             }
         }
 
