@@ -9,7 +9,6 @@ use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\SendMailAniversariantes;
 use App\Models\Vinculo;
-use Exception;
 
 class SendEmails extends Command
 {
