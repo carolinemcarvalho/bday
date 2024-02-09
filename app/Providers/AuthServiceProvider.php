@@ -24,8 +24,6 @@ class AuthServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        $this->registerPolicies();
-
         Gate::define('gerente', function(){
             if(Gate::allows('manager') || Gate::allows('admin')) return 1;
         });
