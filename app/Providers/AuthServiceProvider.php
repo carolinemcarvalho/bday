@@ -24,19 +24,8 @@ class AuthServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        $this->registerPolicies();
-
-
-        /**
-         * Verifica se o usuário está na lista de powerusers definida na variável POWERUSERS no .env.
-         *
-         * @param App\Models\User $user
-         * @return int
-         */
-        Gate::define('poweruser', function(User $user) : int {
-            if(Gate::allows('admin') || Gate::allows('gerente')) return 1;
-
-            return str_contains(config('bday.powerUsers'), $user->codpes);
+        Gate::define('gerente', function(){
+            if(Gate::allows('manager') || Gate::allows('admin')) return 1;
         });
     }
 }
