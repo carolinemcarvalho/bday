@@ -8,7 +8,7 @@
                 @endphp
                 @foreach ($vinculos as $vinculo)
                     <li wire:sortable.item="{{$vinculo['id']}}" wire:key="{{ $vinculo['id'] }}" class="list-group-item">
-                        <h4>{{$ordem++}}°. {{ $vinculo['tipvinext'] }}</h4>
+                        <h5>{{$ordem++}}°. {{ $vinculo['tipvinext'] }}</h5>
                     </li>
                 @endforeach
             </ol>
