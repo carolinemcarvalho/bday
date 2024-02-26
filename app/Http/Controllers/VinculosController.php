@@ -29,4 +29,10 @@ class VinculosController extends Controller
         session()->flash('success', 'Vínculos que receberão e-mails salvos!');
         return redirect()->route('vinculos.index');
     }
+
+    public function prioridadeVinculos(){
+        $this->authorize('gerente');
+
+        return view('vinculos.prioridade');
+    }
 }

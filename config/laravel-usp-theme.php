@@ -25,6 +25,11 @@ $menu = [
         'text' => 'Vínculos ativos',
         'url' => '/bday/vinculos-ativos',
         'can' => 'gerente'
+    ],
+    [
+        'text' => 'Prioridade de vínculos',
+        'url' => '/bday/vinculos-prioridade',
+        'can' => 'gerente'
     ]
 ];
 

@@ -4,6 +4,8 @@
 // TODO 19/09/2022 - ECAdev @alecosta: Usar alias para nomes das tabelas
 
 namespace App\Util;
+
+use App\Models\Vinculo;
 use Uspdev\Replicado\DB;
 use Uspdev\Replicado\Pessoa;
 
@@ -60,7 +62,7 @@ class ReplicadoTemp
     }
 
     public static function obterPrioridadeVinculos(int $codpes){
-        $prioridades = explode(',', getenv('PRIORIDADE'));
+        $prioridades = Vinculo::all()->sortBy('prioridade');
 
         $query = "SELECT tipvinext FROM LOCALIZAPESSOA 
             WHERE codpes = :codpes";
@@ -74,7 +76,7 @@ class ReplicadoTemp
         $vinculos = array_map(fn($value) => $value['tipvinext'], $result);
 
         foreach ($prioridades as $prioridade) {
-           if(in_array($prioridade, $vinculos)) return $prioridade;
+           if(in_array($prioridade->tipvinext, $vinculos)) return $prioridade->tipvinext;
         }
 
         return null;

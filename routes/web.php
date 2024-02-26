@@ -43,6 +43,8 @@ Route::prefix('bday')->group(function(){
         Route::get('/vinculos-ativos', 'index')->name('vinculos.index');
 
         Route::post('/salvar-vinculos', 'salvarVinculos')->name('vinculos.salvar');
+
+        Route::get('/vinculos-prioridade', 'prioridadeVinculos')->name('vinculos.prioridade');
     });
 });
 
