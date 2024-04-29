@@ -117,7 +117,8 @@ class AniversariantesController extends Controller
 
         foreach ($users_nao_incluidos as $user_nao_incluido) {
             $user = Pessoa::dump($user_nao_incluido->codpes,['nompesttd', 'codpes', 'dtanas']);
-            $user['tipvinext'] = Pessoa::listarVinculosAtivos($user['codpes'])[0]['tipvinext'];
+            $vinculos_ativos = Pessoa::listarVinculosAtivos($user['codpes']);
+            $user['tipvinext'] =  !empty($vinculos_ativos) ? $vinculos_ativos[0]['tipvinext'] : '';
             $user['codema'] = Pessoa::email($user['codpes']);
             array_push($nao_incluidos, $user);
         }
