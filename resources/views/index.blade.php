@@ -1,9 +1,5 @@
 @extends('layouts.app')
 
-@section('title')
-    Aniversariantes do Mês - BDay
-@endsection
-
 @section('content')
   @auth
     <script>location = "{{route('index')}}";</script>

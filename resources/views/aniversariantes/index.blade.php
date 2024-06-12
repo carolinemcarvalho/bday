@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title')
-    Aniversariantes do Mês - BDay
+    {{ config('app.name') }} | Aniversariantes do Mês
 @endsection
 
 @section('content')
