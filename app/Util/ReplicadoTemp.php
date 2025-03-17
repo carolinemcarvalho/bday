@@ -17,17 +17,22 @@ class ReplicadoTemp
         $query = "SELECT DISTINCT L.codpes,
                         (SELECT TOP 1 V.tipvinext FROM LOCALIZAPESSOA V
                             WHERE V.codpes = L.codpes ORDER BY V.dtainivin) tipvinext,
-                    L.codema, P.codpes, P.nompesttd, P.dtanas
+                    L.codema, P.codpes, P.nompesttd, P.dtanas, MONTH(P.dtanas) mes, DAY(P.dtanas) dia
                     FROM LOCALIZAPESSOA L
                     INNER JOIN PESSOA P ON (L.codpes = P.codpes)
                     WHERE L.codundclg IN (:codundclg)
-                        AND L.sitatl IN ('A','P')
-                        AND MONTH(P.dtanas) = :mes";
-
-        $param = [
-            'codundclg' => $codundclg,
-            'mes' => $mes,
-        ];
+                        AND L.sitatl IN ('A','P')";
+        if ($mes < 13) {
+            $query .= " AND MONTH(P.dtanas) = :mes";
+            $param = [
+                'codundclg' => $codundclg,
+                'mes' => $mes,
+            ];
+        } else {
+            $param = [
+                'codundclg' => $codundclg,
+            ];
+        }                
 
         // Se o dia for passado irá buscar pelos aniversariantes desse dia
         if($dia != null){
@@ -53,7 +58,7 @@ class ReplicadoTemp
             $query .= " AND L.tipvinext IN ($vinculos)";
         }
 
-        $query .= " ORDER BY P.nompesttd";
+        $query .= " ORDER BY mes, dia, P.nompesttd";
         return DB::fetchAll($query, $param);
     }
 

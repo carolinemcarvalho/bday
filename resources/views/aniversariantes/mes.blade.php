@@ -10,6 +10,7 @@
     @include('partials.select-vinculo', ['dia' => null])
 
     <select class="form-control ml-2" name="mes">
+        <option value="13">Todos os meses</option>
         <option value="01" {{$mes == 1 ? 'selected' : ''}}>Janeiro</option>
         <option value="02" {{$mes == 2 ? 'selected' : ''}}>Fevereiro</option>
         <option value="03" {{$mes == 3 ? 'selected' : ''}}>Março</option>
