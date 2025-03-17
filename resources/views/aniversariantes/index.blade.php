@@ -19,6 +19,7 @@
             @include('partials.select-vinculo', ['mes' => date('m'), 'dia' => null])
 
             <select class="form-control ml-2" name="mes">
+                <option value="13">Todos os meses</option>
                 <option value="01" {{date('m') == 1 ? 'selected' : ''}}>Janeiro</option>
                 <option value="02" {{date('m') == 2 ? 'selected' : ''}}>Fevereiro</option>
                 <option value="03" {{date('m') == 3 ? 'selected' : ''}}>Março</option>

@@ -2,7 +2,7 @@
     <h3>@yield('title')</h3>
 @endif
 
-<table data-order='[4,"asc"]' class="table table-bordered table-striped table-hover datatable-simples dt-buttons dt-fixed-header responsive">
+<table class="table table-bordered table-striped table-hover datatable-simples dt-buttons dt-fixed-header responsive">
     <thead>
         <tr>
             <th>Nome</th>
