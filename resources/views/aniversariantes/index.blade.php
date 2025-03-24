@@ -41,7 +41,7 @@
                 @endfor
             </select>
 
-            <button  type="submit" class="btn btn-primary ml-2"> Fazer Consulta</button>
+            <button type="submit" class="btn btn-primary ml-2"><i class="fas fa-birthday-cake"></i> Fazer Consulta</button>
 
     </form>
 </div>

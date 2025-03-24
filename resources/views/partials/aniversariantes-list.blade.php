@@ -13,13 +13,21 @@
         </tr>
     </thead>
     <tbody>
+        @php
+            use Intervention\Zodiac\Laravel\ZodiacFacade;
+        @endphp
         @foreach ($aniversariantes as $aniversariante)
+            @php
+                $zodiac = ZodiacFacade::make($aniversariante['dtanas']);
+                $zodiac_icon = $zodiac->html();
+                $zodiac_name = $zodiac->localized('pt-BR');
+            @endphp
             <tr class="pessoa-row" data-codpes="{{$aniversariante['codpes']}}">
                 <td><a href="" data-toggle="modal" data-target="#cardModal">{{$aniversariante['nompesttd']}}</a></td>
                 <td>{{$aniversariante['codpes']}}</td>
                 <td>{{$aniversariante['tipvinext']}}</td>
                 <td>{{$aniversariante['codema']}}</td>
-                <td>{{date_create_from_format("Y-m-d h:i:s", $aniversariante['dtanas'])->format("d/m")}}</td>
+                <td><span title="Signo de {{$zodiac_name}}">{!! $zodiac_icon !!}</span> {{date_create_from_format("Y-m-d h:i:s", $aniversariante['dtanas'])->format("d/m")}}</td>
             </tr>
         @endforeach
     </tbody>

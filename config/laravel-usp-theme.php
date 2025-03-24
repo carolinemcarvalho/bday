@@ -12,22 +12,22 @@ $menu = [
     //     'can' => 'gerente'
     // ],
     [
-        'text' => 'Recebimento de e-mail',
+        'text' => '<i class="fas fa-inbox"></i> Recebimento de e-mail',
         'url' => '/bday/opcoes-email',
         'can' => 'user'
     ],
     [
-        'text' => 'Não querem receber e-mails',
+        'text' => '<i class="fas fa-ban"></i> Não querem receber e-mails',
         'url' => 'bday/nao-incluidos',
         'can' => 'gerente'
     ],
     [
-        'text' => 'Vínculos ativos',
+        'text' => '<i class="fas fa-users"></i> Vínculos ativos',
         'url' => '/bday/vinculos-ativos',
         'can' => 'gerente'
     ],
     [
-        'text' => 'Prioridade de vínculos',
+        'text' => '<i class="fas fa-list-ol"></i> Prioridade de vínculos',
         'url' => '/bday/vinculos-prioridade',
         'can' => 'gerente'
     ]
