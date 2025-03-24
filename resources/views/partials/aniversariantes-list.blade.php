@@ -19,7 +19,7 @@
                 <td>{{$aniversariante['codpes']}}</td>
                 <td>{{$aniversariante['tipvinext']}}</td>
                 <td>{{$aniversariante['codema']}}</td>
-                <td>{{date_create_from_format("Y-m-d h:i:s", $aniversariante['dtanas'])->format("d/m")}}</td>
+                <td>{{date_create_from_format("Y-m-d h:i:s", $aniversariante['dtanas'])->format("d/m")}} teste</td>
             </tr>
         @endforeach
     </tbody>
@@ -44,7 +44,7 @@
                             <b>Vínculos:</b> <p id="vinculo"></p>
                             <b>N° USP:</b> <p id="codpes"></p>
                             <b>E-mail:</b> <p id="email"></p>
-                            <b>Data de Nascimento:</b> <p id="dtanas"></p>
+                            <b>Data de Nascimento:</b> <p id="dtanas"></p> teste
                         </div>
                     </div>
             </div>
