@@ -20,3 +20,10 @@ public/vendor
 Dockerfile.custom
 # lando php.ini
 php.ini
+
+# ddev
+/.ddev
+
+# docker
+docker-compose.yaml
+/docker-compose
