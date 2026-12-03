@@ -14,13 +14,13 @@
     </thead>
     <tbody>
         @php
-            use Intervention\Zodiac\Laravel\ZodiacFacade;
+            use Intervention\Zodiac\Laravel\Facades\Zodiac;
         @endphp
         @foreach ($aniversariantes as $aniversariante)
             @php
-                $zodiac = ZodiacFacade::make($aniversariante['dtanas']);
+                $zodiac = Zodiac::calculate($aniversariante['dtanas']);
                 $zodiac_icon = $zodiac->html();
-                $zodiac_name = $zodiac->localized('pt-BR');
+                $zodiac_name = $zodiac->name('pt-BR');
             @endphp
             <tr class="pessoa-row" data-codpes="{{$aniversariante['codpes']}}">
                 <td><a href="" data-toggle="modal" data-target="#cardModal">{{$aniversariante['nompesttd']}}</a></td>
