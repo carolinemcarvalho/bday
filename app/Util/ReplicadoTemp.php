@@ -11,7 +11,7 @@ use Uspdev\Replicado\Pessoa;
 
 class ReplicadoTemp
 {
-    public static function listarAniversariantes(string $tipvinext, int $mes, int $dia = null){
+    public static function listarAniversariantes(string $tipvinext, int $mes, ?int $dia = null){
         $codundclg = getenv('REPLICADO_CODUNDCLG');
 
         $query = "SELECT DISTINCT L.codpes,
@@ -42,10 +42,14 @@ class ReplicadoTemp
         }
 
         if($tipvinext != 'todos'){
-            $query .= " AND L.tipvinext LIKE :tipvinext";
-
-            $param['tipvinext'] = $tipvinext;
+            $vinculosValidos = array_column(Pessoa::listarTiposVinculoExtenso(), 'tipvinext');
+            if (in_array($tipvinext, $vinculosValidos, true)) {
+                $query .= " AND L.tipvinext = '" . str_replace("'", "''", $tipvinext) . "'";
+            } else {
+                return [];
+            }
         }else{
+
             $vinculosArray = Pessoa::listarTiposVinculoExtenso();
             $vinculos = "";
 
@@ -62,7 +66,7 @@ class ReplicadoTemp
         return DB::fetchAll($query, $param);
     }
 
-    public static function contarAniversariantes(string $tipvinext, int $mes, int $dia = null){
+    public static function contarAniversariantes(string $tipvinext, int $mes, ?int $dia = null){
         return count(self::listarAniversariantes($tipvinext, $mes, $dia));
     }
 

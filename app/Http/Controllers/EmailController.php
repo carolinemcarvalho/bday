@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Storage;
 class EmailController extends Controller
 {
     
-    public function enviarEmailTeste(Request $request, int $idTemplate = null){
+    public function enviarEmailTeste(Request $request, ?int $idTemplate = null){
         
         $this->authorize('gerente');
 
