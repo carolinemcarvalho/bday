@@ -34,12 +34,12 @@ class CreateTemplatesTable extends Migration
             $filename = $vinculo['tipvinext'].'.jpg';
             copy(public_path('storage/imagens/bkg-anv.jpg'), public_path('storage/imagens/'.$filename));
             DB::table('templates')->insert([
-                'de_nome' => 'Diretoria da Escola de Comunicações e Artes',
-                'de_email' => 'webeca@usp.br',
+                'de_nome' => config('mail.from.name') ?: env('MAIL_FROM_NAME', 'Diretoria'),
+                'de_email' => config('mail.from.address') ?: env('MAIL_FROM_ADDRESS', 'noreply@usp.br'),
                 'para' => $vinculo['tipvinext'],
                 'assunto' => 'Parabéns para você!',
                 'fundo' => $filename,
-                'corpo' => 'O seu conhecimento, a sua dedicação e o seu trabalho fazem da ECA uma instituição reconhecida nacional e internacionalmente. Na data de seu aniversário queira aceitar o nosso fraterno abraço e o desejo de que você renove suas energias para novas conquistas.
+                'corpo' => 'O seu conhecimento, a sua dedicação e o seu trabalho fazem da nossa instituição uma referência reconhecida nacional e internacionalmente. Na data de seu aniversário queira aceitar o nosso fraterno abraço e o desejo de que você renove suas energias para novas conquistas.
                 
                 Feliz Aniversário!',
                 'created_at' => date('Y-m-d H:i:s'),
