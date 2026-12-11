@@ -29,7 +29,7 @@
                     <img src="{{asset('storage/imagens/'.$template->fundo)}}" alt="Fundo do email" class="card-img-top" height=300>
                     <div class="card-body d-flex flex-column">
                         <b class="mb-2">Vínculo: {{$template->para}}</b>
-                        <p class="card-text texto-card">{{$template->corpo}}</p>
+                        <p class="card-text texto-card">{{ \Illuminate\Support\Str::limit($template->corpo, 100) }}</p>
 
                         <div class="d-flex align-items-center justify-content-end mt-auto">
                             <div class="btn-group mt-3">
@@ -51,6 +51,7 @@
 
 
 @section('styles')
+    @parent
     <style>
         /* Mostrar 3 linhas do corpo do texto nos cards */
         .texto-card{

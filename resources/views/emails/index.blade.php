@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <style>
+        .td-image {
+            text-align: left; 
+            vertical-align: middle; 
+            padding: 0 80px !important;
+        }
         @media only screen and (min-width: 600px){
             .td-image{height: 700px !important; font-size: 14pt !important;}
         }
