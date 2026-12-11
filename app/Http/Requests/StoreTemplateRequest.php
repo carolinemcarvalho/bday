@@ -29,7 +29,11 @@ class StoreTemplateRequest extends FormRequest
             'para' => 'required',
             'assunto' => 'required',
             'fundo' => 'required|image',
-            'corpo' => 'required'
+            'logo' => 'nullable|image',
+            'logo_posicao' => 'nullable|in:top-left,top-center,top-right,bottom-left,bottom-center,bottom-right',
+            'texto_alinhamento' => 'nullable|in:left,center,right',
+            'texto_posicao_vertical' => 'nullable|in:top,middle,bottom',
+            'corpo' => 'required',
         ];
     }
 }
